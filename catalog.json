@@ -1,0 +1,74 @@
+[
+  {
+    "fork": "account-invoicing",
+    "fork_id": 1427204694,
+    "module": "account_move_auto_post_ref",
+    "name": "Account Move Auto Post Ref",
+    "number": 2483,
+    "repo": "account-invoicing"
+  },
+  {
+    "fork": "account-invoicing",
+    "fork_id": 1427204694,
+    "module": "account_invoice_transmit_method_substitution_rule",
+    "name": "Invoice Transmit Method Substitution Rule",
+    "number": 2570,
+    "repo": "account-invoicing"
+  },
+  {
+    "fork": "calendar",
+    "fork_id": 1394876007,
+    "module": "calendar_export_ics",
+    "name": "Calendar Export Ics",
+    "number": 234,
+    "repo": "calendar"
+  },
+  {
+    "fork": "calendar",
+    "fork_id": 1394876007,
+    "module": "calendar_import_ics",
+    "name": "Calendar Import Ics",
+    "number": 235,
+    "repo": "calendar"
+  },
+  {
+    "fork": "helpdesk",
+    "fork_id": 1410044591,
+    "module": "helpdesk_ticket_close_inactive",
+    "name": "Helpdesk Ticket Close Inactive",
+    "number": 1119,
+    "repo": "helpdesk"
+  },
+  {
+    "fork": "helpdesk",
+    "fork_id": 1410044591,
+    "module": "helpdesk_type_sla",
+    "name": "Helpdesk Type SLA",
+    "number": 1166,
+    "repo": "helpdesk"
+  },
+  {
+    "fork": "server-tools",
+    "fork_id": 1469387984,
+    "module": "test_base_time_window",
+    "name": "Test Base Time Window",
+    "number": 3889,
+    "repo": "server-tools"
+  },
+  {
+    "fork": "stock-logistics-warehouse",
+    "fork_id": 1476564136,
+    "module": "stock_storage_category_capacity_name",
+    "name": "Stock Storage Category Capacity Name",
+    "number": 2740,
+    "repo": "stock-logistics-warehouse"
+  },
+  {
+    "fork": "stock-logistics-warehouse",
+    "fork_id": 1476564136,
+    "module": "stock_location_zone",
+    "name": "Stock Location Zone",
+    "number": 2741,
+    "repo": "stock-logistics-warehouse"
+  }
+]
