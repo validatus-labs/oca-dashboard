@@ -1,0 +1,44 @@
+[
+  {
+    "repo": "account-invoicing",
+    "number": 2570,
+    "module": "account_invoice_transmit_method_substitution_rule",
+    "name": "Invoice Transmit Method Substitution Rule",
+    "fork": "account-invoicing"
+  },
+  {
+    "repo": "account-invoicing",
+    "number": 2483,
+    "module": "account_move_auto_post_ref",
+    "name": "Account Move Auto Post Ref",
+    "fork": "account-invoicing"
+  },
+  {
+    "repo": "helpdesk",
+    "number": 1166,
+    "module": "helpdesk_type_sla",
+    "name": "Helpdesk Type SLA",
+    "fork": "helpdesk"
+  },
+  {
+    "repo": "server-tools",
+    "number": 3889,
+    "module": "test_base_time_window",
+    "name": "Test Base Time Window",
+    "fork": "server-tools"
+  },
+  {
+    "repo": "stock-logistics-warehouse",
+    "number": 2740,
+    "module": "stock_storage_category_capacity_name",
+    "name": "Stock Storage Category Capacity Name",
+    "fork": "stock-logistics-warehouse"
+  },
+  {
+    "repo": "stock-logistics-warehouse",
+    "number": 2741,
+    "module": "stock_location_zone",
+    "name": "Stock Location Zone",
+    "fork": "stock-logistics-warehouse"
+  }
+]

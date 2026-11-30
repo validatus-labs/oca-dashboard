@@ -1,0 +1,77 @@
+name: Public OCA dashboard
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: public-oca-pages
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'validatus-labs/oca-dashboard' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Run offline collector tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Read last public catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin refs/heads/public-catalog > "$RUNNER_TEMP/catalog-ref"; then
+            git fetch --no-tags origin refs/heads/public-catalog
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/catalog-base"
+            git show FETCH_HEAD:catalog.json > "$RUNNER_TEMP/history.json"
+          else
+            status=$?
+            test "$status" = 2
+            git rev-parse HEAD > "$RUNNER_TEMP/catalog-base"
+            cp seed.json "$RUNNER_TEMP/history.json"
+            touch "$RUNNER_TEMP/new-catalog"
+          fi
+      - name: Collect exact public PR evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/collect.py --history "$RUNNER_TEMP/history.json" --index "$RUNNER_TEMP/catalog.json"
+      - name: Persist discovered public identifiers (separate dashboard-only branch)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f "$RUNNER_TEMP/new-catalog" || ! cmp -s "$RUNNER_TEMP/history.json" "$RUNNER_TEMP/catalog.json"; then
+            git worktree add --detach "$RUNNER_TEMP/catalog" "$(cat "$RUNNER_TEMP/catalog-base")"
+            cp "$RUNNER_TEMP/catalog.json" "$RUNNER_TEMP/catalog/catalog.json"
+            git -C "$RUNNER_TEMP/catalog" add catalog.json
+            if ! git -C "$RUNNER_TEMP/catalog" diff --cached --quiet; then
+              git -C "$RUNNER_TEMP/catalog" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update public OCA contribution catalog'
+            fi
+            git -C "$RUNNER_TEMP/catalog" push origin HEAD:refs/heads/public-catalog
+          fi
+      - name: Include license and brand notices in the public artifact
+        run: cp LICENSE NOTICE.md site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy public snapshot
+        id: deployment
+        uses: actions/deploy-pages@v4

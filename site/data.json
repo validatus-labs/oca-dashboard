@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "observed_date": "30 Nov 2026",
+  "contributions": [
+    {
+      "repo": "account-invoicing",
+      "number": 2570,
+      "module": "account_invoice_transmit_method_substitution_rule",
+      "name": "Invoice Transmit Method Substitution Rule",
+      "title": "[19.0][MIG] account_invoice_transmit_method_substitution_rule: Migration to 19.0",
+      "sha": "d36891612bb23cebb3e441e59bb15dade3106c78",
+      "version": "19.0",
+      "state": "open",
+      "fork": "account-invoicing",
+      "ci": {
+        "total": 10,
+        "success": 10,
+        "counts": {
+          "success": 10
+        },
+        "state": "success"
+      },
+      "cla": "success",
+      "runboat": "success",
+      "created_at": "2026-11-29T19:21:33Z"
+    },
+    {
+      "repo": "account-invoicing",
+      "number": 2483,
+      "module": "account_move_auto_post_ref",
+      "name": "Account Move Auto Post Ref",
+      "title": "[19.0][MIG] account_move_auto_post_ref: Migration to 19.0",
+      "sha": "b36afd8a33951d95f4ad838a39edbf964dc640d9",
+      "version": "19.0",
+      "state": "open",
+      "fork": "account-invoicing",
+      "ci": {
+        "total": 10,
+        "success": 10,
+        "counts": {
+          "success": 10
+        },
+        "state": "success"
+      },
+      "cla": "missing",
+      "runboat": "success",
+      "created_at": "2026-10-24T13:13:29Z"
+    },
+    {
+      "repo": "helpdesk",
+      "number": 1166,
+      "module": "helpdesk_type_sla",
+      "name": "Helpdesk Type SLA",
+      "title": "[MIG] helpdesk_type_sla: Migration to 19.0",
+      "sha": "f9547f456cff88190a304e90aec1bdd01931961e",
+      "version": "19.0",
+      "state": "open",
+      "fork": "helpdesk",
+      "ci": {
+        "total": 6,
+        "success": 6,
+        "counts": {
+          "success": 6
+        },
+        "state": "success"
+      },
+      "cla": "success",
+      "runboat": "success",
+      "created_at": "2026-11-23T20:45:14Z"
+    },
+    {
+      "repo": "server-tools",
+      "number": 3889,
+      "module": "test_base_time_window",
+      "name": "Test Base Time Window",
+      "title": "[19.0][MIG] test_base_time_window: Migration to 19.0",
+      "sha": "4cf43ae8345a1c6ec4f8409be76155f539e137c9",
+      "version": "19.0",
+      "state": "open",
+      "fork": "server-tools",
+      "ci": {
+        "total": 6,
+        "success": 6,
+        "counts": {
+          "success": 6
+        },
+        "state": "success"
+      },
+      "cla": "success",
+      "runboat": "success",
+      "created_at": "2026-11-29T20:24:00Z"
+    },
+    {
+      "repo": "stock-logistics-warehouse",
+      "number": 2740,
+      "module": "stock_storage_category_capacity_name",
+      "name": "Stock Storage Category Capacity Name",
+      "title": "[19.0][MIG] stock_storage_category_capacity_name: Migration to 19.0",
+      "sha": "80beef504c438c78c9931d08945a91be0de89b14",
+      "version": "19.0",
+      "state": "open",
+      "fork": "stock-logistics-warehouse",
+      "ci": {
+        "total": 6,
+        "success": 6,
+        "counts": {
+          "success": 6
+        },
+        "state": "success"
+      },
+      "cla": "success",
+      "runboat": "success",
+      "created_at": "2026-11-29T21:29:05Z"
+    },
+    {
+      "repo": "stock-logistics-warehouse",
+      "number": 2741,
+      "module": "stock_location_zone",
+      "name": "Stock Location Zone",
+      "title": "[19.0][MIG] stock_location_zone: Migration to 19.0",
+      "sha": "4ae91df4f196192372da28cecc3fd84ed4fc7f27",
+      "version": "19.0",
+      "state": "open",
+      "fork": "stock-logistics-warehouse",
+      "ci": {
+        "total": 6,
+        "success": 6,
+        "counts": {
+          "success": 6
+        },
+        "state": "success"
+      },
+      "cla": "success",
+      "runboat": "success",
+      "created_at": "2026-11-29T21:33:03Z"
+    }
+  ]
+}
