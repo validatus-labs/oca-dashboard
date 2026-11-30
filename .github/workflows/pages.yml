@@ -23,6 +23,8 @@ jobs:
           fetch-depth: 1
       - name: Run offline collector tests
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Test dashboard metrics and filters
+        run: node --test scripts/test_dashboard.cjs
       - name: Read last public catalog
         shell: bash
         run: |
