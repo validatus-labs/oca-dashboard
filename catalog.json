@@ -70,5 +70,13 @@
     "name": "Stock Location Zone",
     "number": 2741,
     "repo": "stock-logistics-warehouse"
+  },
+  {
+    "fork": "stock-logistics-warehouse",
+    "fork_id": 1476564136,
+    "module": "stock_location_pending_move",
+    "name": "Stock Location Pending Move",
+    "number": 2756,
+    "repo": "stock-logistics-warehouse"
   }
 ]
