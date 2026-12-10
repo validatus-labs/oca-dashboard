@@ -56,6 +56,14 @@
     "repo": "helpdesk"
   },
   {
+    "fork": "helpdesk",
+    "fork_id": 1410044591,
+    "module": "helpdesk_mgmt_fieldservice_equipment",
+    "name": "Helpdesk Mgmt Fieldservice Equipment",
+    "number": 1186,
+    "repo": "helpdesk"
+  },
+  {
     "fork": "server-tools",
     "fork_id": 1469387984,
     "module": "test_base_time_window",
@@ -85,6 +93,14 @@
     "module": "stock_location_pending_move",
     "name": "Stock Location Pending Move",
     "number": 2756,
+    "repo": "stock-logistics-warehouse"
+  },
+  {
+    "fork": "stock-logistics-warehouse",
+    "fork_id": 1476564136,
+    "module": "stock_warehouse_resupply_route_push",
+    "name": "Stock Warehouse Resupply Route Push",
+    "number": 2759,
     "repo": "stock-logistics-warehouse"
   }
 ]
