@@ -64,6 +64,14 @@
     "repo": "helpdesk"
   },
   {
+    "fork": "hr-attendance",
+    "fork_id": 1477489020,
+    "module": "hr_contract_update_overtime",
+    "name": "Hr Contract Update Overtime",
+    "number": 331,
+    "repo": "hr-attendance"
+  },
+  {
     "fork": "server-tools",
     "fork_id": 1469387984,
     "module": "test_base_time_window",
