@@ -16,6 +16,14 @@
     "repo": "account-invoicing"
   },
   {
+    "fork": "account-invoicing",
+    "fork_id": 1427204694,
+    "module": "stock_account_move_reset_to_draft",
+    "name": "Stock Account Move Reset To Draft",
+    "number": 2595,
+    "repo": "account-invoicing"
+  },
+  {
     "fork": "calendar",
     "fork_id": 1394876007,
     "module": "calendar_export_ics",
