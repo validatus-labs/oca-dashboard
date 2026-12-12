@@ -11,23 +11,26 @@
 <header class="header"><div class="shell nav"><a class="brand" href="https://validatus.com/" aria-label="Validatus home"><img src="assets/wordmark.svg" width="144.9" height="25.4901" alt="Validatus"></a><span class="nav-divider"></span><span class="nav-label">OPEN SOURCE / OCA</span><nav aria-label="Main navigation"><a href="index.html#work">Contributions</a><a href="requests.html" aria-current="page">Requests</a><a href="index.html#methodology">Methodology</a><a class="outline" href="https://github.com/validatus-labs">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
 <main id="main" class="shell request-page">
   <a class="back-link" href="index.html#work">← Back to contributions</a>
-  <p class="eyebrow"><span class="square"></span> CLIENT SERVICES / REQUESTS</p>
-  <h1>Client<br><span class="accent">requests.</span></h1>
-  <p class="request-lead">For Validatus clients: request a review of a public fork contribution and follow existing requests.</p>
-  <section class="request-choices" aria-label="Client request options">
-    <article>
-      <h2><a href="https://github.com/validatusinternal/oca-repository-requests/issues/new?template=fork-contribution-import.yml">Create a request <span aria-hidden="true">→</span></a></h2>
-      <p>Share a contribution with Engineering for review. A request does not automatically import code.</p>
-    </article>
-    <article>
-      <h2><a href="https://github.com/validatusinternal/oca-repository-requests/issues?q=is%3Aissue">View all requests <span aria-hidden="true">→</span></a></h2>
-      <p>Follow open and closed requests in the private GitHub repository.</p>
-    </article>
-    <article>
-      <h2>Private access</h2>
-      <p>For authorized clients. A GitHub account with access to the private repository is required. If you cannot open it, contact your Validatus representative.</p>
-    </article>
-  </section>
+  <div class="request-layout">
+    <div class="request-intro">
+      <p class="eyebrow"><span class="square"></span> CLIENT SERVICES / REQUESTS</p>
+      <h1>Client<br><span class="accent">requests.</span></h1>
+      <p class="request-lead">For Validatus clients: request a review of a public fork contribution and follow existing requests.</p>
+      <p class="request-access"><strong>Private access.</strong> A GitHub account with access to the private repository is required. If you cannot open it, contact your Validatus representative.</p>
+    </div>
+    <section class="request-choices" aria-label="Client request options">
+      <a class="request-row" href="https://github.com/validatusinternal/oca-repository-requests/issues/new?template=fork-contribution-import.yml">
+        <span class="request-index" aria-hidden="true">01</span>
+        <div class="request-copy"><h2 class="request-title">Create a request</h2><p class="request-description">Share a contribution with Engineering for review. A request does not automatically import code.</p></div>
+        <span class="request-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="request-row" href="https://github.com/validatusinternal/oca-repository-requests/issues?q=is%3Aissue">
+        <span class="request-index" aria-hidden="true">02</span>
+        <div class="request-copy"><h2 class="request-title">View all requests</h2><p class="request-description">Follow open and closed requests in the private GitHub repository.</p></div>
+        <span class="request-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </div>
 </main>
 <footer class="shell footer"><a class="brand" href="https://validatus.com/"><img src="assets/wordmark.svg" width="144.9" height="25.4901" alt="Validatus"></a><p>Client requests are separate from public OCA contributions.</p><a href="NOTICE.md">License &amp; brand notice</a></footer>
 </body>
