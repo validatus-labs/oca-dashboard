@@ -30,3 +30,23 @@
   .request-links, .request-links a { width: 100%; }
   .request-links a { justify-content: center; }
 }
+
+/* A scan-friendly evidence list: compact columns on wide screens, labelled cards on small screens. */
+.contribution summary { grid-template-columns: minmax(0, 2.8fr) minmax(70px, .7fr) minmax(110px, 1fr) minmax(85px, .8fr) minmax(85px, .8fr) 22px; gap: 16px; }
+.module-cell { min-width: 0; }
+.module-cell > .status { margin-top: 8px; }
+.cell { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.cell-label { color: #b0b0b0; font-size: 11px; line-height: 1.4; }
+.cell .status { overflow-wrap: anywhere; }
+.detail-body h4 { font-size: 14px; margin: 0 0 12px; }
+@media (max-width: 960px) {
+  .contribution summary { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(100px, 1fr)) 22px; }
+  .module-cell { grid-row: span 2; }
+  .plus { grid-column: 4; grid-row: 1 / span 2; }
+}
+@media (max-width: 640px) {
+  .contribution summary { grid-template-columns: repeat(2, minmax(0, 1fr)) 22px; gap: 16px 10px; }
+  .module-cell { grid-column: 1 / 3; grid-row: auto; }
+  .plus { grid-column: 3; grid-row: 1; }
+  .cell { gap: 4px; }
+}

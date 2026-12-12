@@ -22,7 +22,41 @@ $('#asof').textContent=data.observed_at?'Snapshot: '+fmtDate(data.observed_at):'
 if(data.observed_at&&Date.now()-new Date(data.observed_at)>3600000)$('#asof').textContent+=' · refresh overdue';
 for(const repo of [...new Set(all.map(r=>r.repo))].sort()){const opt=e('option','',repo);opt.value=repo;$('#repo').append(opt);}
 let state='all';
-function row(r){const details=e('details','contribution'),sum=e('summary');const left=e('div');left.append(e('p','module-name',r.name),e('p','module-meta',`${r.module||r.title} · Odoo ${r.version}`));const states=e('div','states');states.append(dot('CI '+(r.ci.total?`${r.ci.success}/${r.ci.total}`:'Not reported'),tone(r.ci.state)),dot('CLA '+label(r.cla),tone(r.cla)),dot('Runboat '+label(r.runboat),tone(r.runboat)));if(r.head_changed)states.append(dot('Head changed','warn'));left.append(states);const right=e('div','right-status');right.append(dot(stateName(r.state),r.state==='merged'?'merged':r.state==='open'?'wait':'closed'),e('span','pr-ref',`OCA #${r.number}`));sum.append(left,right,e('span','plus','+'));details.append(sum);const body=e('div','detail-body');const info=e('div');info.append(e('h3','','Public revision'),e('p','',r.title||r.name),e('p','',`Head SHA: ${r.sha}`),e('p','',`Status: ${stateName(r.state)} · Base: ${r.version}`));if(r.created_at)info.append(e('p','','Opened: '+fmtDate(r.created_at)));if(r.merged_at)info.append(e('p','','Merged: '+fmtDate(r.merged_at)));const counts=e('div','checks-breakdown');for(const [k,v] of Object.entries(r.ci.counts||{}))counts.append(dot(`${v} ${k.replaceAll('_',' ')}`,k==='success'?'pass':k==='failure'?'fail':k==='pending'?'wait':'unknown'));info.append(counts,e('p','','Statuses apply to the public PR head. They do not constitute an upstream approval.'));const ev=e('div','evidence');ev.append(e('h3','','Evidence'),link(`Official OCA PR #${r.number}`,`https://github.com/OCA/${r.repo}/pull/${r.number}`),link('Exact public commit',`https://github.com/OCA/${r.repo}/commit/${r.sha}`),link('Validatus Labs fork',`https://github.com/validatus-labs/${r.fork}`));body.append(info,ev);details.append(body);return details;}
+function row(r) {
+  const details = e('details', 'contribution');
+  const summary = e('summary');
+  const module = e('div', 'module-cell');
+  module.append(e('p', 'module-name', r.name), e('p', 'module-meta', `${r.module || r.title} · Odoo ${r.version} · OCA #${r.number}`));
+  if (r.head_changed) module.append(dot('Head changed', 'warn'));
+
+  const pr = e('div', 'cell');
+  pr.append(e('span', 'cell-label', 'PR state'), dot(stateName(r.state), r.state === 'merged' ? 'merged' : r.state === 'open' ? 'wait' : 'closed'));
+  const ci = e('div', 'cell');
+  const ciResult = r.ci.total ? `${r.ci.success}/${r.ci.total} · ${label(r.ci.state)}` : label(r.ci.state);
+  ci.append(e('span', 'cell-label', 'CI checks'), dot(ciResult, tone(r.ci.state)));
+  const cla = e('div', 'cell');
+  cla.append(e('span', 'cell-label', 'CLA'), dot(label(r.cla), tone(r.cla)));
+  const runboat = e('div', 'cell');
+  runboat.append(e('span', 'cell-label', 'Runboat'), dot(label(r.runboat), tone(r.runboat)));
+  const indicator = e('span', 'plus', '+');
+  indicator.setAttribute('aria-hidden', 'true');
+  summary.append(module, pr, ci, cla, runboat, indicator);
+  details.append(summary);
+
+  const body = e('div', 'detail-body');
+  const info = e('div');
+  info.append(e('h4', '', 'Public revision'), e('p', '', r.title || r.name), e('p', '', `Head SHA: ${r.sha}`), e('p', '', `Status: ${stateName(r.state)} · Base: ${r.version}`));
+  if (r.created_at) info.append(e('p', '', 'Opened: ' + fmtDate(r.created_at)));
+  if (r.merged_at) info.append(e('p', '', 'Merged: ' + fmtDate(r.merged_at)));
+  const counts = e('div', 'checks-breakdown');
+  for (const [k, v] of Object.entries(r.ci.counts || {})) counts.append(dot(`${v} ${k.replaceAll('_', ' ')}`, k === 'success' ? 'pass' : k === 'failure' ? 'fail' : k === 'pending' ? 'wait' : 'unknown'));
+  info.append(counts, e('p', '', 'Statuses apply to the public PR head. They do not constitute an upstream approval.'));
+  const evidence = e('div', 'evidence');
+  evidence.append(e('h4', '', 'Evidence'), link(`Official OCA PR #${r.number}`, `https://github.com/OCA/${r.repo}/pull/${r.number}`), link('Exact public commit', `https://github.com/OCA/${r.repo}/commit/${r.sha}`), link('Validatus Labs fork', `https://github.com/validatus-labs/${r.fork}`));
+  body.append(info, evidence);
+  details.append(body);
+  return details;
+}
 function render(){const repo=$('#repo').value,q=$('#search').value.trim().toLowerCase();let selected=all.filter(r=>matchesState(r,state)&&(repo==='all'||r.repo===repo)&&[r.name,r.module,r.title,r.repo,String(r.number)].some(v=>String(v||'').toLowerCase().includes(q)));selected.sort((a,b)=>a.repo.localeCompare(b.repo)||b.number-a.number);$('#count').textContent=`${selected.length} of ${all.length} contributions`;const root=$('#rows');root.replaceChildren();if(!selected.length){root.append(e('div','empty','No contributions match these filters.'));return;}for(const repo of [...new Set(selected.map(r=>r.repo))]){let section=e('section','repo-group');section.append(e('h3','repo-heading',`OCA / ${repo}`));for(const r of selected.filter(x=>x.repo===repo))section.append(row(r));root.append(section);}}
 $('#reset').addEventListener('click',()=>{state='all';$('#repo').value='all';$('#search').value='';for(const b of document.querySelectorAll('[data-state]'))b.setAttribute('aria-pressed',String(b.dataset.state==='all'));render();});
 for(const b of document.querySelectorAll('[data-state]'))b.addEventListener('click',()=>{state=b.dataset.state;for(const x of document.querySelectorAll('[data-state]'))x.setAttribute('aria-pressed',String(x===b));render();});$('#repo').addEventListener('change',render);$('#search').addEventListener('input',render);render();
