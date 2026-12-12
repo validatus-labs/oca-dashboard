@@ -116,3 +116,26 @@ test('snapshot is overdue only after the six-hour schedule and grace period',()=
   const overdue = dashboard([], new Date(Date.now() - 7.5 * 60 * 60 * 1000).toISOString());
   assert.ok(overdue.element('#asof').textContent.includes('refresh overdue'));
 });
+
+
+test('missing contribution data is reported as unavailable, not zero',()=>{
+  const d=dashboard(undefined);
+  assert.equal(d.element('#total').textContent,'—');
+  assert.equal(d.element('#failed').textContent,'—');
+  assert.equal(d.element('#asof').textContent,'Snapshot unavailable');
+  assert.equal(d.element('#count').textContent,'Contribution snapshot unavailable');
+});
+
+
+test('malformed contribution evidence fails closed instead of crashing or showing false counts',()=>{
+  const broken=pr(1,'success','success','success');
+  broken.ci=null;
+  const d=dashboard([broken]);
+  assert.equal(d.element('#total').textContent,'—');
+  assert.equal(d.element('#count').textContent,'Contribution snapshot unavailable');
+});
+
+test('invalid snapshot date does not crash the dashboard',()=>{
+  const d=dashboard([pr(1,'success','success','success')], 'not-a-date');
+  assert.equal(d.element('#asof').textContent,'Snapshot: Not recorded');
+});

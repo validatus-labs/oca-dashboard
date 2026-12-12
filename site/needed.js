@@ -1,14 +1,14 @@
 'use strict';
 (() => {
   const data = window.NEEDED_DATA;
-  const items = data && Array.isArray(data.items) ? data.items : null;
+  const items = data && data.schema === 1 && Array.isArray(data.items) && data.items.every(item => item && typeof item.title === 'string' && typeof item.repository === 'string' && typeof item.url === 'string' && Number.isSafeInteger(item.number) && item.number > 0 && ['issue', 'pull_request'].includes(item.type)) ? data.items : null;
   const $ = selector => document.querySelector(selector);
   const make = (tag, cls, value) => { const el = document.createElement(tag); if (cls) el.className = cls; if (value !== undefined) el.textContent = String(value); return el; };
   const type = $('#needed-type'), repo = $('#needed-repo'), search = $('#needed-search');
   const prev = $('#needed-prev'), next = $('#needed-next'), root = $('#needed-results');
   const pageSize = 25;
   let page = 0;
-  const date = value => { const d = new Date(value); return Number.isNaN(d.getTime()) ? 'unavailable' : d.toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short', timeZone:'UTC'}) + ' UTC'; };
+  const date = value => { if (!value || typeof value !== 'string') return 'unavailable'; const d = new Date(value); return Number.isNaN(d.getTime()) ? 'unavailable' : d.toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short', timeZone:'UTC'}) + ' UTC'; };
   const safeURL = item => {
     try {
       const u = new URL(item.url);
@@ -22,6 +22,7 @@
       $('#needed-count').textContent = 'The Needed snapshot is unavailable. Please try again later.';
       $('#needed-page').textContent = '';
       prev.disabled = next.disabled = true;
+      type.disabled = repo.disabled = search.disabled = $('#needed-reset').disabled = true;
       return;
     }
     const query = search.value.trim().toLowerCase();
@@ -50,7 +51,7 @@
   }
   for (const input of [type, repo, search]) input.addEventListener(input === search ? 'input' : 'change', () => {page = 0; render();});
   $('#needed-reset').addEventListener('click', () => {type.value='all'; repo.value='all'; search.value=''; page=0; render();});
-  prev.addEventListener('click', () => {if (page > 0) {page--; render();}});
-  next.addEventListener('click', () => {page++; render();});
+  prev.addEventListener('click', () => {if (page > 0) {page--; render(); if (prev.disabled) next.focus();}});
+  next.addEventListener('click', () => {page++; render(); if (next.disabled) prev.focus();});
   render();
 })();
