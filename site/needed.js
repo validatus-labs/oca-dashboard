@@ -19,7 +19,7 @@
   function render() {
     root.replaceChildren();
     if (!items) {
-      $('#needed-count').textContent = 'The Needed snapshot is unavailable. Use the legacy Radar link above.';
+      $('#needed-count').textContent = 'The Needed snapshot is unavailable. Please try again later.';
       $('#needed-page').textContent = '';
       prev.disabled = next.disabled = true;
       return;
