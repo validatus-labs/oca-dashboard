@@ -28,7 +28,7 @@ function dashboard(contributions) {
     return elements.get(selector);
   };
   element('#repo').value = 'all';
-  const tabs = ['all','open','merged','closed','failed'].map(state => {
+  const tabs = ['all','open','merged','closed','failed','needed'].map(state => {
     const b = new Element();
     b.dataset = {state};
     return b;
@@ -95,29 +95,16 @@ test('reset restores all filters and announces the result count',()=>{
   assert.equal(d.tabs[0].attributes['aria-pressed'],'true');
 });
 
-test('contribution view switch exposes one panel and honors deep links', () => {
-  const needed = new Element();
-  const tracked = new Element();
-  const buttons = ['needed', 'tracked'].map(view => {
-    const button = new Element();
-    button.dataset = {view};
-    return button;
-  });
-  const switcher = new Element();
-  switcher.hidden = true;
-  switcher.querySelectorAll = () => buttons;
-  const document = {querySelector: () => switcher, getElementById: id => id === 'needed' ? needed : tracked};
-  const window = {addEventListener: (event, fn) => { window[event] = fn; }};
-  const location = {hash: '#needed'};
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../site/views.js'), 'utf8'), {document, window, location});
-  assert.equal(switcher.hidden, false);
-  assert.equal(needed.hidden, false);
-  assert.equal(tracked.hidden, true);
-  buttons[1].handlers.click();
-  assert.equal(needed.hidden, true);
-  assert.equal(tracked.hidden, false);
-  assert.equal(buttons[1].attributes['aria-pressed'], 'true');
-  location.hash = '#needed';
-  window.hashchange();
-  assert.equal(needed.hidden, false);
+
+test('needed filter shows the radar link and returning restores tracked filters', () => {
+  const d=dashboard([pr(1,'success','success','success')]);
+  d.tabs.find(t=>t.dataset.state==='needed').handlers.click();
+  assert.equal(d.element('#needed').hidden,false);
+  assert.equal(d.element('#rows').hidden,true);
+  assert.equal(d.element('#fields').hidden,true);
+  assert.equal(d.element('#count').textContent,'Needed contributions: open Odoo Radar');
+  d.tabs.find(t=>t.dataset.state==='all').handlers.click();
+  assert.equal(d.element('#needed').hidden,true);
+  assert.equal(d.element('#rows').hidden,false);
+  assert.equal(d.element('#count').textContent,'1 of 1 contributions');
 });

@@ -14,7 +14,7 @@ OCA maintainers retain authority over upstream review and acceptance.
 
 ## What you can explore
 
-- **Tracked** shows public OCA pull requests submitted from Validatus Labs
+- The **All, Open, Merged, Closed and Failed** filters show public OCA pull requests submitted from Validatus Labs
   forks. Filter by state, repository or search term; expand a contribution to
   inspect its exact revision, checks and links to GitHub.
 - **Needed** points to the Odoo Radar for exploring potential upstream work.
