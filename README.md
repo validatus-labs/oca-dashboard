@@ -18,6 +18,13 @@ Open `site/index.html` in a browser. The included snapshot is based on six publi
 4. Verify domain ownership in GitHub organization Pages settings where applicable, then set `oca.validatus.com` as the custom domain in the repository's Pages settings. At your DNS provider, set a CNAME for `oca` to `validatus-labs.github.io` (DNS only initially), after verifying the Pages claim. Enable Enforce HTTPS after the DNS check and certificate succeed. Never leave a dangling CNAME if the Pages site is removed.
 5. Verify the custom domain, mobile layout, filters, public links and the scheduled refresh. GitHub Actions schedules are best effort and can be delayed; stale snapshots display their actual observation time.
 
+## Private contribution intake
+
+The dashboard links to a private GitHub form and the complete request history
+(open and closed). GitHub enforces access; the public site does not load any
+request data. The form pins a public source, commit, private target and modules
+for Engineering review. Submitting it creates a request, not an import.
+
 ## Data scope and history
 
 - `seed.json` bootstraps six previously verified public PRs. New PRs are discovered from public genuine direct OCA forks under `validatus-labs`, with version-prefixed topic branches, then verified against upstream PR identity. Only submitted public OCA PRs are included, not private PRs or branches without an OCA PR.
