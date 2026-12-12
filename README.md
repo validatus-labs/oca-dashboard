@@ -1,49 +1,130 @@
-# Validatus · OCA Contributions
+# OCA Contributions
 
-Public, read-only tracker for official OCA pull requests originating from public `validatus-labs` forks. No private repositories, internal reviews, receipts, secrets or source code are fetched or exposed.
+### Open-source work, with the evidence in view.
 
-## Design
+[Explore the dashboard](https://oca.validatus.com/) · [Client requests](https://oca.validatus.com/requests.html) · [Odoo Community Association](https://odoo-community.org/)
 
-Adapted from the Validatus compact guidelines 2027: Sora, black and charcoal, #FF3423 primary accent, #731200 secondary, square corners, #262626 borders and semantic statuses. The approved white wordmark artwork is reused from the existing Validatus website. The compact guideline is the reference for brand tokens, not a pre-existing OCA screen. The public dashboard layout is new. Sora is requested from Google Fonts; the site falls back to Arial if the font service is unavailable. No font binary is bundled. The red/white rectilinear motif is new.
+Good open-source work does not end when code is pushed. It is reviewed, tested,
+discussed and maintained in the open. **OCA Contributions** brings the public
+GitHub evidence for Validatus Labs' work with the Odoo Community Association
+(OCA) into one place—so anyone can follow a contribution back to its source.
 
-## Preview
+This is an independent Validatus Labs project, not an official OCA service.
+OCA maintainers retain authority over upstream review and acceptance.
 
-Open `site/index.html` in a browser. The included snapshot is based on six public OCA PRs verified on 30 November 2026. It is a dated snapshot, not live. Search, repository/state filters and the module accordions work offline. Refreshes are scheduled through GitHub Actions after deployment.
+## What you can explore
 
-## Deploy (one-time owner setup)
+- **Tracked** shows public OCA pull requests submitted from Validatus Labs
+  forks. Filter by state, repository or search term; expand a contribution to
+  inspect its exact revision, checks and links to GitHub.
+- **Needed** points to the Odoo Radar for exploring potential upstream work.
+  The radar is a separate system; its issues are **not currently embedded** in
+  this public dashboard. An open issue is an opportunity to investigate, not
+  a commitment to work on it or proof that it affects an installation.
+- **Requests** is a separate client workflow. Authorized clients can follow
+  links to request an Engineering review of a public fork contribution for a
+  possible private import, or view existing requests. These links lead to a
+  private GitHub repository and require the appropriate access. Submitting a
+  request starts a review; it does not import code. This public site does not
+  load or display private request data.
 
-1. This **public** repository (`validatus-labs/oca-dashboard`, `main`) is dedicated to the dashboard. Do not reuse an OCA fork or the internal radar repository.
-2. Review the workflow and branch policies. The workflow persists only public identifiers on its separate `public-catalog` branch. Its collection job needs repo-local `contents: write` for that branch, and its deployment job needs `pages: write` and `id-token: write`. It never writes to OCA or the Labs forks. Do not grant a PAT or VeraShip App key. Ensure GitHub Actions can create/update the catalog branch (no force push); `main` can remain protected.
-3. In Settings → Pages choose GitHub Actions as the source. Run **Public OCA dashboard** manually and check both jobs. Check the temporary GitHub Pages URL first.
-4. Verify domain ownership in GitHub organization Pages settings where applicable, then set `oca.validatus.com` as the custom domain in the repository's Pages settings. At your DNS provider, set a CNAME for `oca` to `validatus-labs.github.io` (DNS only initially), after verifying the Pages claim. Enable Enforce HTTPS after the DNS check and certificate succeed. Never leave a dangling CNAME if the Pages site is removed.
-5. Verify the custom domain, mobile layout, filters, public links and the scheduled refresh. GitHub Actions schedules are best effort and can be delayed; stale snapshots display their actual observation time.
+## Reading the evidence
 
-## Private contribution intake
+The dashboard is a **snapshot**, not a live feed. Its timestamp tells you when
+the GitHub observations were collected. Scheduled updates can be delayed; if
+collection fails, the previous deployment remains in place. Check the original
+GitHub link when a current decision matters.
 
-The client-only Requests page links to a private GitHub form and the complete request history
-(open and closed). GitHub enforces access; the public site does not load any
-request data. The form pins a public source, commit, private target and modules
-for Engineering review. Submitting it creates a request, not an import.
+| Signal | What it means | What it does not mean |
+| --- | --- | --- |
+| Open | GitHub reports that the upstream pull request is open. | It is approved or ready to merge. |
+| Merged | GitHub reports that the pull request was merged upstream. | Every related issue is resolved or the change is installed locally. |
+| CI, CLA and Runboat | Observed check runs or commit statuses for the recorded public PR head. Missing or unavailable evidence is labelled accordingly. | Missing, skipped or neutral evidence is a pass, or that upstream approval has been granted. |
+| Failed PRs | Tracked PRs with a failed CI, CLA or Runboat signal; each PR is counted once. | A separate PR state: a failed check can overlap with open, merged or closed. |
 
-## Data scope and history
+Discovery is intentionally bounded to public, genuine direct OCA forks under
+`validatus-labs` and version-prefixed topic branches, plus previously verified
+entries in the public catalog. It is not a complete historical record. A
+contribution whose branch disappeared before discovery may need verified
+seeding. The collector does not submit reviews, create or merge PRs, or write
+to OCA repositories or contribution forks.
 
-- `seed.json` bootstraps six previously verified public PRs. New PRs are discovered from public genuine direct OCA forks under `validatus-labs`, with version-prefixed topic branches, then verified against upstream PR identity. Only submitted public OCA PRs are included, not private PRs or branches without an OCA PR.
-- `public-catalog` stores the identifiers of discovered PRs so later merged/closed PRs can still be tracked when topic branches disappear. Historical contributions not in the initial seed and whose topic branches were deleted before first discovery require one-time verified public seeding. No claim of exhaustive historical coverage.
-- Exact public head SHA, PR state, check runs, CLA and Runboat statuses are fetched from public GitHub endpoints. The collector re-reads the PR after gathering evidence to reject changed heads. It treats missing/neutral/skipped evidence distinctly from successful checks. GitHub API failure or incomplete pagination fails the build and preserves the previous deployed snapshot. No automatic upstream approval, PR creation or merge.
-- No new GitHub App needed.
+## How it works
 
-## Local tests
+1. A GitHub Actions workflow discovers eligible public contributions and checks
+   their identity against the upstream OCA pull requests.
+2. The collector reads each PR's state and the CI, CLA and Runboat evidence for
+   its public head commit. It rechecks the PR after collecting evidence so a
+   changed head does not silently receive outdated results.
+3. The workflow retains public identifiers on the separate `public-catalog`
+   branch, builds a static snapshot and deploys the `site/` directory to GitHub
+   Pages. A failed or incomplete collection stops the deployment rather than
+   publishing a partial snapshot.
 
-`python3 -m unittest discover -s scripts -p 'test_*.py' -v`
+The scheduled workflow runs every 15 minutes on a best-effort basis, and also
+runs on pushes to `main` or by manual dispatch. The browser receives the
+published snapshot, not the GitHub token. The collector's catalog write is
+limited to the dashboard repository; its GitHub reads are separate from the
+private client-request workflow.
 
-Live refresh (optional, rate limited):
+## Run locally
 
-`GITHUB_TOKEN=... python3 scripts/collect.py --index /tmp/public-catalog.json`
+You need Python 3 and Node.js to run the checks; the static preview itself has
+no build step. From the repository root:
 
-Only use an appropriately scoped public/dashboard token. The browser never receives the token. Never commit a token.
+```sh
+python3 -m http.server 8000 --directory site
+```
 
-## License and brand assets
+Open <http://localhost:8000/>. The checked-in data is a dated example snapshot,
+not the latest deployed data. Stop the server with `Ctrl+C`.
 
-Copyright (c) 2026 Validatus Labs. The original dashboard software and accompanying software documentation are released under the [MIT License](LICENSE). The Validatus name, logos, wordmarks and proprietary brand assets are excluded from the MIT grant. Third-party assets and OCA software retain their respective licenses. See [NOTICE.md](NOTICE.md) for the licensing boundaries and redistribution requirements.
+Run the offline collector and dashboard tests:
 
-This dashboard is maintained by Validatus Labs. It is an independent contribution tracker, not an official OCA service.
+```sh
+python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
+node --test scripts/test_dashboard.cjs
+```
+
+The collector can also refresh public GitHub data locally. Its API requests are
+rate limited; use only an appropriately scoped token when needed. The command
+writes generated snapshot files to `site/` and an identifier catalog to the
+specified path. Do not commit credentials.
+
+```sh
+python3 scripts/collect.py --index /tmp/public-catalog.json
+```
+
+## Repository guide
+
+| Path | Purpose |
+| --- | --- |
+| [`site/`](site/) | Static dashboard, client-request page, styles, assets and example snapshot. |
+| [`scripts/collect.py`](scripts/collect.py) | Read-only public GitHub collector and snapshot generator. |
+| [`scripts/test_collect.py`](scripts/test_collect.py) and [`scripts/test_dashboard.cjs`](scripts/test_dashboard.cjs) | Offline collector and dashboard behavior tests. |
+| [`seed.json`](seed.json) | Initial verified public PR identifiers used to bootstrap the catalog. |
+| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Collection, public catalog update and GitHub Pages deployment. |
+| [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md) | Software license and brand/third-party notices. |
+
+## Deployment and access
+
+The public repository is dedicated to this dashboard. GitHub Pages is built by
+Actions, with the deployment configured for `oca.validatus.com`. The workflow
+uses repository-local `contents: write` for `public-catalog` and `pages: write`
+plus `id-token: write` for deployment. It does not need a personal access token
+or a VeraShip App key. Review branch policies, Pages configuration and domain
+ownership before changing that setup; the custom domain must not be left
+pointing at an unclaimed Pages site.
+
+The client request page is publicly readable, but the linked repository is
+private. GitHub—not this page—enforces access. Never put credentials, private
+request contents, internal reviews or client data in this public repository or
+its generated snapshots.
+
+## License and brand
+
+The original dashboard software and accompanying software documentation are
+available under the [MIT License](LICENSE). Validatus names, logos and other
+proprietary brand artwork are **not** included in that license grant. OCA and
+other third-party materials retain their own licenses. See [NOTICE.md](NOTICE.md)
+for the complete boundaries and redistribution requirements.
