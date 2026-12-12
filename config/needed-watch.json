@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "repositories": [
+    {
+      "id": "odoo-core",
+      "repository": "odoo/odoo",
+      "branch": "19.0",
+      "modules": [
+        "account",
+        "account_edi_ubl_cii",
+        "account_peppol",
+        "base",
+        "base_setup",
+        "contacts",
+        "hr",
+        "hr_attendance",
+        "hr_expense",
+        "hr_holidays",
+        "hr_holidays_attendance",
+        "hr_skills",
+        "l10n_de",
+        "l10n_din5008",
+        "mail",
+        "portal",
+        "project",
+        "purchase",
+        "resource",
+        "rpc",
+        "sale",
+        "sale_stock",
+        "web"
+      ]
+    },
+    {
+      "id": "oca-helpdesk",
+      "repository": "OCA/helpdesk",
+      "branch": "19.0",
+      "modules": [
+        "helpdesk_mgmt"
+      ]
+    },
+    {
+      "id": "mint-hr",
+      "repository": "Mint-System/Odoo-Apps-HR",
+      "branch": "18.0",
+      "modules": [
+        "hr_attendance_delta",
+        "hr_attendance_policy",
+        "hr_attendance_user_acl",
+        "hr_employee_attendance_report",
+        "hr_employee_attendance_report_balances",
+        "hr_employee_attendance_report_leaves",
+        "hr_employee_skill",
+        "hr_employee_user_acl",
+        "hr_expense_user_acl",
+        "hr_holidays_user_acl",
+        "hr_holidays_working_time"
+      ]
+    },
+    {
+      "id": "mint-server-tools",
+      "repository": "Mint-System/Odoo-Apps-Server-Tools",
+      "branch": "19.0",
+      "modules": [
+        "base_user_acl"
+      ]
+    },
+    {
+      "id": "oca-openupgrade",
+      "repository": "OCA/OpenUpgrade",
+      "branch": "19.0",
+      "modules": [
+        "account",
+        "account_edi_ubl_cii",
+        "account_peppol",
+        "base",
+        "base_setup",
+        "contacts",
+        "hr",
+        "hr_attendance",
+        "hr_expense",
+        "hr_holidays",
+        "hr_holidays_attendance",
+        "hr_skills",
+        "l10n_de",
+        "l10n_din5008",
+        "mail",
+        "portal",
+        "project",
+        "purchase",
+        "resource",
+        "rpc",
+        "sale",
+        "sale_stock",
+        "web"
+      ]
+    },
+    {
+      "id": "oca-ocb",
+      "repository": "OCA/OCB",
+      "branch": "19.0",
+      "modules": [
+        "account",
+        "account_edi_ubl_cii",
+        "account_peppol",
+        "base",
+        "base_setup",
+        "contacts",
+        "hr",
+        "hr_attendance",
+        "hr_expense",
+        "hr_holidays",
+        "hr_holidays_attendance",
+        "hr_skills",
+        "l10n_de",
+        "l10n_din5008",
+        "mail",
+        "portal",
+        "project",
+        "purchase",
+        "resource",
+        "rpc",
+        "sale",
+        "sale_stock",
+        "web"
+      ]
+    },
+    {
+      "id": "oca-maintainer-tools",
+      "repository": "OCA/maintainer-tools",
+      "branch": "master",
+      "modules": []
+    }
+  ]
+}

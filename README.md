@@ -17,10 +17,9 @@ OCA maintainers retain authority over upstream review and acceptance.
 - The **All, Open, Merged, Closed and Failed** filters show public OCA pull requests submitted from Validatus Labs
   forks. Filter by state, repository or search term; expand a contribution to
   inspect its exact revision, checks and links to GitHub.
-- **Needed** shows open issues and pull requests in the Odoo Radar’s potentially
-  relevant activity, using the Radar’s existing watch scope and matching. An
-  item is an opportunity to investigate, not a commitment or confirmed impact.
-  The dashboard export does not refresh the Radar collection itself.
+- **Needed** shows open issues and pull requests matching the public repository,
+  branch and module watch scope migrated from Odoo Radar. A match is a starting
+  point for investigation, not a commitment or confirmed impact.
 - **Requests** is a separate client workflow. Authorized clients can follow
   links to request an Engineering review of a public fork contribution for a
   possible private import, or view existing requests. These links lead to a
@@ -56,18 +55,21 @@ to OCA repositories or contribution forks.
 2. The collector reads each PR's state and the CI, CLA and Runboat evidence for
    its public head commit. It rechecks the PR after collecting evidence so a
    changed head does not silently receive outdated results.
-3. The Needed exporter reads the Radar’s generated activity report, keeps only
-   open items with validated public GitHub links, and publishes a limited set of
-   fields. It omits issue bodies, private PR details and local module mappings.
-   If Radar export fails, the last saved snapshot is reused or the page reports
-   it unavailable. The Radar delta timestamp remains visible.
-4. The workflow retains public PR identifiers and the last successful Needed
-   export on the separate `public-catalog` branch, builds a static snapshot and deploys the `site/` directory to GitHub
-   Pages. A failed or incomplete collection stops the deployment rather than
-   publishing a partial snapshot.
+3. A separate daily workflow refreshes Needed at 06:00 UTC directly from
+   public GitHub data, using the migrated [watch configuration](config/needed-watch.json).
+   The initial public snapshot came from the Radar report. New or updated issues
+   are matched against module mentions; PRs are matched against changed files.
+   The daily collector checks version and target branch, but does not check
+   private work coverage or linked PRs. Failed or incomplete runs leave the
+   previous snapshot unchanged.
+4. The workflows retain public PR identifiers and the last successful Needed
+   snapshot on the separate `public-catalog` branch. The Pages workflow builds
+   and deploys the `site/` directory. The daily snapshot appears on the next
+   successful Pages deployment; no private repository content is read.
 
-The scheduled workflow runs every 15 minutes on a best-effort basis, and also
-runs on pushes to `main` or by manual dispatch. The browser receives the
+The Tracked/Pages workflow runs every 15 minutes on a best-effort basis and on
+pushes to `main`. Needed is independently scheduled at 06:00 UTC daily. Both
+workflows can also be started manually. The browser receives the
 published snapshot, not the GitHub token. The collector's catalog write is
 limited to the dashboard repository; its GitHub reads are separate from the
 private client-request workflow.
@@ -106,7 +108,9 @@ python3 scripts/collect.py --index /tmp/public-catalog.json
 | --- | --- |
 | [`site/`](site/) | Static dashboard, client-request page, styles, assets and example snapshot. |
 | [`scripts/collect.py`](scripts/collect.py) | Read-only public GitHub collector and snapshot generator. |
-| [`scripts/collect_needed.py`](scripts/collect_needed.py) | Exports open Radar activity from the existing report; preserves the last good public snapshot on failure. |
+| [`scripts/refresh_needed.py`](scripts/refresh_needed.py) and [`config/needed-watch.json`](config/needed-watch.json) | Daily public GitHub matching and the migrated repository, branch and module watch scope. |
+| [`scripts/collect_needed.py`](scripts/collect_needed.py) | One-time Radar HTML exporter used for the initial public baseline. |
+| [`.github/workflows/needed-daily.yml`](.github/workflows/needed-daily.yml) | Daily Needed refresh at 06:00 UTC and last-good snapshot persistence. |
 | [`scripts/test_collect.py`](scripts/test_collect.py) and [`scripts/test_dashboard.cjs`](scripts/test_dashboard.cjs) | Offline collector and dashboard behavior tests. |
 | [`seed.json`](seed.json) | Initial verified public PR identifiers used to bootstrap the catalog. |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Collection, public catalog update and GitHub Pages deployment. |
@@ -122,9 +126,11 @@ or a VeraShip App key. Review branch policies, Pages configuration and domain
 ownership before changing that setup; the custom domain must not be left
 pointing at an unclaimed Pages site.
 
-The Needed exporter uses the published Radar report as its source; a 15-minute
-Pages export does not imply a 15-minute Radar collection. Check the displayed
-Radar delta time and the full Radar for collection coverage. The client request
+Needed is refreshed independently of the legacy Radar; the 15-minute Pages
+workflow only publishes the latest successful daily snapshot. Check the
+snapshot timestamp and do not infer exhaustive historical coverage. Changing
+the watch configuration requires an explicit reindex; the daily job fails
+closed rather than silently dropping previously relevant work. The client request
 page is publicly readable, but the linked repository is
 private. GitHub—not this page—enforces access. Never put credentials, private
 request contents, internal reviews or client data in this public repository or

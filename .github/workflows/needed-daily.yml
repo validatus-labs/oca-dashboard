@@ -1,0 +1,41 @@
+name: Refresh Needed contributions
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-oca-pages
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'validatus-labs/oca-dashboard' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test collectors
+        run: python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Load last good public Needed snapshot
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/public-catalog
+          git rev-parse FETCH_HEAD > "$RUNNER_TEMP/catalog-base"
+          git show FETCH_HEAD:needed.json > "$RUNNER_TEMP/needed-history.json"
+      - name: Refresh configured watch scope from GitHub
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh_needed.py --history "$RUNNER_TEMP/needed-history.json" --output "$RUNNER_TEMP/needed.json"
+      - name: Save complete snapshot
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/catalog" "$(cat "$RUNNER_TEMP/catalog-base")"
+          cp "$RUNNER_TEMP/needed.json" "$RUNNER_TEMP/catalog/needed.json"
+          git -C "$RUNNER_TEMP/catalog" add needed.json
+          if ! git -C "$RUNNER_TEMP/catalog" diff --cached --quiet; then
+            git -C "$RUNNER_TEMP/catalog" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update daily Needed snapshot'
+            git -C "$RUNNER_TEMP/catalog" push origin HEAD:refs/heads/public-catalog
+          fi
