@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "GitHub daily watch matching",
-  "source_collected_at": "2026-12-12T09:06:51Z",
-  "exported_at": "2026-12-12T09:16:51Z",
-  "scanned_until": "2026-12-12T09:06:51Z",
+  "source_collected_at": "2026-12-12T09:09:32Z",
+  "exported_at": "2026-12-12T09:19:32Z",
+  "scanned_until": "2026-12-12T09:09:32Z",
   "watch_config_sha256": "2a2f3ff7cd561a72d83ac75e24c5ebea2412802d0481e23f65423ffd6fbee47c",
   "items": [
     {
