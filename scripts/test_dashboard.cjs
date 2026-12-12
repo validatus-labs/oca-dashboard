@@ -82,3 +82,15 @@ test('the public HTML contains the KPI and filter',()=>{
   assert.match(html,/id="failed"/);
   assert.match(html,/data-state="failed"/);
 });
+
+test('reset restores all filters and announces the result count',()=>{
+  const d=dashboard([pr(1,'success','success','success'),pr(2,'failure','missing','pending')]);
+  d.tabs.find(t=>t.dataset.state==='failed').handlers.click();
+  d.element('#search').value='nothing';
+  d.element('#repo').value='other';
+  d.element('#reset').handlers.click();
+  assert.equal(d.element('#search').value,'');
+  assert.equal(d.element('#repo').value,'all');
+  assert.equal(d.element('#count').textContent,'2 of 2 contributions');
+  assert.equal(d.tabs[0].attributes['aria-pressed'],'true');
+});
