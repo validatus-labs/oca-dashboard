@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: public-oca-pages
+  group: public-oca-needed-daily
   cancel-in-progress: false
 jobs:
   refresh:
@@ -22,7 +22,13 @@ jobs:
       - name: Load last good public Needed snapshot
         run: |
           set -euo pipefail
-          git fetch --no-tags origin refs/heads/public-catalog
+          if git ls-remote --exit-code --heads origin refs/heads/public-needed > "$RUNNER_TEMP/needed-ref"; then
+            git fetch --no-tags origin refs/heads/public-needed
+          else
+            status=$?
+            test "$status" = 2
+            git fetch --no-tags origin refs/heads/public-catalog
+          fi
           git rev-parse FETCH_HEAD > "$RUNNER_TEMP/catalog-base"
           git show FETCH_HEAD:needed.json > "$RUNNER_TEMP/needed-history.json"
       - name: Refresh configured watch scope from GitHub
@@ -37,5 +43,5 @@ jobs:
           git -C "$RUNNER_TEMP/catalog" add needed.json
           if ! git -C "$RUNNER_TEMP/catalog" diff --cached --quiet; then
             git -C "$RUNNER_TEMP/catalog" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update daily Needed snapshot'
-            git -C "$RUNNER_TEMP/catalog" push origin HEAD:refs/heads/public-catalog
+            git -C "$RUNNER_TEMP/catalog" push origin HEAD:refs/heads/public-needed
           fi

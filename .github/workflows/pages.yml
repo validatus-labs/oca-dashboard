@@ -33,15 +33,22 @@ jobs:
             git fetch --no-tags origin refs/heads/public-catalog
             git rev-parse FETCH_HEAD > "$RUNNER_TEMP/catalog-base"
             git show FETCH_HEAD:catalog.json > "$RUNNER_TEMP/history.json"
-            if git cat-file -e FETCH_HEAD:needed.json 2>/dev/null; then
-              git show FETCH_HEAD:needed.json > "$RUNNER_TEMP/needed-history.json"
-            fi
           else
             status=$?
             test "$status" = 2
             git rev-parse HEAD > "$RUNNER_TEMP/catalog-base"
             cp seed.json "$RUNNER_TEMP/history.json"
             touch "$RUNNER_TEMP/new-catalog"
+          fi
+          if git ls-remote --exit-code --heads origin refs/heads/public-needed > "$RUNNER_TEMP/needed-ref"; then
+            git fetch --no-tags origin refs/heads/public-needed
+            git show FETCH_HEAD:needed.json > "$RUNNER_TEMP/needed-history.json"
+          else
+            status=$?
+            test "$status" = 2
+            if git cat-file -e "$(cat "$RUNNER_TEMP/catalog-base"):needed.json" 2>/dev/null; then
+              git show "$(cat "$RUNNER_TEMP/catalog-base"):needed.json" > "$RUNNER_TEMP/needed-history.json"
+            fi
           fi
       - name: Collect exact public PR evidence
         env:

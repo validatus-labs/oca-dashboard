@@ -62,8 +62,8 @@ to OCA repositories or contribution forks.
    The daily collector checks version and target branch, but does not check
    private work coverage or linked PRs. Failed or incomplete runs leave the
    previous snapshot unchanged.
-4. The workflows retain public PR identifiers and the last successful Needed
-   snapshot on the separate `public-catalog` branch. The Pages workflow builds
+4. The workflows retain public PR identifiers on `public-catalog` and the last
+   successful Needed snapshot on `public-needed`. The Pages workflow builds
    and deploys the `site/` directory. The daily snapshot appears on the next
    successful Pages deployment; no private repository content is read.
 
@@ -120,7 +120,7 @@ python3 scripts/collect.py --index /tmp/public-catalog.json
 
 The public repository is dedicated to this dashboard. GitHub Pages is built by
 Actions, with the deployment configured for `oca.validatus.com`. The workflow
-uses repository-local `contents: write` for `public-catalog` and `pages: write`
+uses repository-local `contents: write` for `public-catalog` and `public-needed`, and `pages: write`
 plus `id-token: write` for deployment. It does not need a personal access token
 or a VeraShip App key. Review branch policies, Pages configuration and domain
 ownership before changing that setup; the custom domain must not be left
