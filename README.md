@@ -20,7 +20,7 @@ Open `site/index.html` in a browser. The included snapshot is based on six publi
 
 ## Private contribution intake
 
-The dashboard links to a private GitHub form and the complete request history
+The client-only Requests page links to a private GitHub form and the complete request history
 (open and closed). GitHub enforces access; the public site does not load any
 request data. The form pins a public source, commit, private target and modules
 for Engineering review. Submitting it creates a request, not an import.

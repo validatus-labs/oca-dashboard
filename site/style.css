@@ -72,9 +72,15 @@ h1 { overflow-wrap: anywhere; }
 .radar-link:hover { border-color: var(--red); }
 @media (max-width: 640px) { .work-overview { padding-top: 48px; } }
 
-.requests { padding-top: 72px; }
-.requests .request-panel { margin: 0; }
-@media (max-width: 640px) { .requests { padding-top: 48px; } }
+ .request-page { padding-top: 56px; padding-bottom: 80px; }
+.back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 32px; color: var(--muted); }
+.back-link:hover { color: var(--white); }
+.request-page h1 { font-size: clamp(42px, 6vw, 82px); line-height: 1.05; }
+.request-lead { max-width: 62ch; margin: 22px 0 36px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.request-page .request-panel { margin: 0; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 640px) { .request-page { padding-top: 32px; padding-bottom: 56px; } }
+
 
 .view-switch { display: inline-flex; gap: 2px; margin-top: 24px; padding: 4px; background: #000; border: 1px solid #444; }
 .view-switch[hidden] { display: none; }
