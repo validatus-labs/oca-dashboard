@@ -46,7 +46,7 @@
   }
   if (items) {
     for (const name of [...new Set(items.map(item => item.repository))].sort((a,b) => a.localeCompare(b))) { const option = make('option', '', name); option.value = name; repo.append(option); }
-    $('#needed-freshness').textContent = `${data.source === 'GitHub daily watch matching' ? 'GitHub matching through' : 'Migrated Radar delta'}: ${date(data.source_collected_at)} · Snapshot generated: ${date(data.exported_at)}`;
+    $('#needed-freshness').textContent = `Latest collection delta: ${date(data.source_collected_at)} · Snapshot generated: ${date(data.exported_at)}`;
   }
   for (const input of [type, repo, search]) input.addEventListener(input === search ? 'input' : 'change', () => {page = 0; render();});
   $('#needed-reset').addEventListener('click', () => {type.value='all'; repo.value='all'; search.value=''; page=0; render();});
