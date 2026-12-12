@@ -33,6 +33,9 @@ jobs:
             git fetch --no-tags origin refs/heads/public-catalog
             git rev-parse FETCH_HEAD > "$RUNNER_TEMP/catalog-base"
             git show FETCH_HEAD:catalog.json > "$RUNNER_TEMP/history.json"
+            if git cat-file -e FETCH_HEAD:needed.json 2>/dev/null; then
+              git show FETCH_HEAD:needed.json > "$RUNNER_TEMP/needed-history.json"
+            fi
           else
             status=$?
             test "$status" = 2
@@ -44,13 +47,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/collect.py --history "$RUNNER_TEMP/history.json" --index "$RUNNER_TEMP/catalog.json"
-      - name: Persist discovered public identifiers (separate dashboard-only branch)
+      - name: Export open Radar activity (or retain last known snapshot)
+        run: python3 scripts/collect_needed.py --fallback "$RUNNER_TEMP/needed-history.json"
+      - name: Persist public catalog and last good Radar export
         shell: bash
         run: |
           set -euo pipefail
-          if test -f "$RUNNER_TEMP/new-catalog" || ! cmp -s "$RUNNER_TEMP/history.json" "$RUNNER_TEMP/catalog.json"; then
+          if test -f "$RUNNER_TEMP/new-catalog" || ! cmp -s "$RUNNER_TEMP/history.json" "$RUNNER_TEMP/catalog.json" || { test -f site/needed-data.json && ! cmp -s "$RUNNER_TEMP/needed-history.json" site/needed-data.json; }; then
             git worktree add --detach "$RUNNER_TEMP/catalog" "$(cat "$RUNNER_TEMP/catalog-base")"
             cp "$RUNNER_TEMP/catalog.json" "$RUNNER_TEMP/catalog/catalog.json"
+            if test -f site/needed-data.json; then
+              cp site/needed-data.json "$RUNNER_TEMP/catalog/needed.json"
+              git -C "$RUNNER_TEMP/catalog" add needed.json
+            fi
             git -C "$RUNNER_TEMP/catalog" add catalog.json
             if ! git -C "$RUNNER_TEMP/catalog" diff --cached --quiet; then
               git -C "$RUNNER_TEMP/catalog" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update public OCA contribution catalog'
