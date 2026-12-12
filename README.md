@@ -67,8 +67,8 @@ to OCA repositories or contribution forks.
    and deploys the `site/` directory. The daily snapshot appears on the next
    successful Pages deployment; no private repository content is read.
 
-The Tracked/Pages workflow runs every 15 minutes on a best-effort basis and on
-pushes to `main`. Needed is independently scheduled at 06:00 UTC daily. Both
+The Tracked/Pages workflow runs every six hours at 00:30, 06:30, 12:30 and
+18:30 UTC on a best-effort basis, and on pushes to `main`. Needed is independently scheduled at 06:00 UTC daily. Both
 workflows can also be started manually. The browser receives the
 published snapshot, not the GitHub token. The collector's catalog write is
 limited to the dashboard repository; its GitHub reads are separate from the
@@ -126,7 +126,7 @@ or a VeraShip App key. Review branch policies, Pages configuration and domain
 ownership before changing that setup; the custom domain must not be left
 pointing at an unclaimed Pages site.
 
-Needed is refreshed independently of the legacy Radar; the 15-minute Pages
+Needed is refreshed independently of the legacy Radar; the six-hourly Pages
 workflow only publishes the latest successful daily snapshot. Check the
 snapshot timestamp and do not infer exhaustive historical coverage. Changing
 the watch configuration requires an explicit reindex; the daily job fails

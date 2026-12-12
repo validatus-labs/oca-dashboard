@@ -21,7 +21,7 @@ class Element {
   setAttribute(name, value) { this.attributes[name] = value; }
 }
 
-function dashboard(contributions) {
+function dashboard(contributions, observedAt = null) {
   const elements = new Map();
   const element = selector => {
     if (!elements.has(selector)) elements.set(selector, new Element());
@@ -38,7 +38,7 @@ function dashboard(contributions) {
     querySelectorAll: () => tabs,
     createElement: () => new Element()
   };
-  const ctx = {window:{OCA_DATA:{observed_at:null,contributions}},document:doc,URL};
+  const ctx = {window:{OCA_DATA:{observed_at:observedAt,contributions}},document:doc,URL};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../site/app.js'),'utf8'),ctx);
   return {element,tabs};
 }
@@ -107,4 +107,12 @@ test('needed filter shows the radar link and returning restores tracked filters'
   assert.equal(d.element('#needed').hidden,true);
   assert.equal(d.element('#rows').hidden,false);
   assert.equal(d.element('#count').textContent,'1 of 1 contributions');
+});
+
+
+test('snapshot is overdue only after the six-hour schedule and grace period',()=>{
+  const recentlyObserved = dashboard([], new Date(Date.now() - 6.5 * 60 * 60 * 1000).toISOString());
+  assert.ok(!recentlyObserved.element('#asof').textContent.includes('refresh overdue'));
+  const overdue = dashboard([], new Date(Date.now() - 7.5 * 60 * 60 * 1000).toISOString());
+  assert.ok(overdue.element('#asof').textContent.includes('refresh overdue'));
 });

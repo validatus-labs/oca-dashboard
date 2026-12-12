@@ -19,7 +19,7 @@ if(failedCount>0)$('#failed').classList.add('has-failure');
 const unavailable=all.filter(r=>r.ci.state==='unknown').length;
 if(unavailable)$('#checknote').textContent=`Observed only · ${unavailable} unavailable`;
 $('#asof').textContent=data.observed_at?'Snapshot: '+fmtDate(data.observed_at):'Verified snapshot: '+(data.observed_date||'date unavailable');
-if(data.observed_at&&Date.now()-new Date(data.observed_at)>3600000)$('#asof').textContent+=' · refresh overdue';
+if(data.observed_at&&Date.now()-new Date(data.observed_at)>7*60*60*1000)$('#asof').textContent+=' · refresh overdue';
 for(const repo of [...new Set(all.map(r=>r.repo))].sort()){const opt=e('option','',repo);opt.value=repo;$('#repo').append(opt);}
 let state=window.location?.hash === '#needed' ? 'needed' : 'all';
 function row(r) {
