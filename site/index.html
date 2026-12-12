@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Track Validatus Labs contributions to the Odoo Community Association, with public GitHub evidence.">
 <meta name="color-scheme" content="dark"><title>OCA Contributions | Validatus</title>
-<link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script><script src="views.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#contributions">Skip to contributions</a>
+<a class="skip" href="#work">Skip to contributions</a>
 <header class="header"><div class="shell nav"><a class="brand" href="https://validatus.com/" aria-label="Validatus home"><img src="assets/wordmark.svg" width="144.9" height="25.4901" alt="Validatus"></a><span class="nav-divider"></span><span class="nav-label">OPEN SOURCE / OCA</span><nav aria-label="Main navigation"><a href="#work">Contributions</a><a href="#requests">Requests</a><a href="#methodology">Methodology</a><a class="outline" href="https://github.com/validatus-labs">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
 <main class="shell">
 <section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="square"></span> ENGINEERING / OPEN SOURCE</p><h1>OCA<br>Contributions<span class="accent">.</span></h1><p class="intro">Our contributions to the Odoo Community Association. Follow the code, the checks and the upstream review — directly from GitHub.</p></div><div class="motif" aria-hidden="true"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><path d="M24 32H120V116H212V184H278" stroke="#262626" stroke-width="24" fill="none"/><path d="M24 32H120V116H212" stroke="#fbfbfb" stroke-width="24" fill="none"/><rect x="200" y="104" width="24" height="24" fill="#ff3423"/><path d="M24 184H120V116" stroke="#731200" stroke-width="24" fill="none"/><rect x="12" y="172" width="24" height="24" fill="#ff3423"/><path d="M278 28V82M251 55H300" stroke="#262626" stroke-width="1"/><path d="M0 0H18M0 0V18M300 220H282M300 220V202" stroke="#808080" stroke-width="1"/></svg></div></section>
@@ -17,10 +17,10 @@
   <p class="eyebrow"><span class="square"></span> 01 / CONTRIBUTIONS</p>
   <h2 id="work-title">From opportunity to contribution<span class="accent">.</span></h2>
   <p class="work-intro">Explore potential upstream work and follow the contributions we have submitted. An open issue is an opportunity to investigate, not a commitment or confirmed impact.</p>
-  <nav class="work-choices" aria-label="Contribution areas">
-    <a href="#needed"><span>01 / NEEDED</span><strong>Find opportunities <span aria-hidden="true">↗</span></strong><small>Explore open upstream work</small></a>
-    <a href="#contributions"><span>02 / TRACKED</span><strong>Follow our contributions <span aria-hidden="true">↗</span></strong><small>Review submitted PRs and evidence</small></a>
-  </nav>
+  <div class="view-switch" role="group" aria-label="Contribution view" hidden>
+    <button type="button" data-view="needed" aria-controls="needed" aria-pressed="false">Needed</button>
+    <button type="button" data-view="tracked" aria-controls="contributions" aria-pressed="true">Tracked</button>
+  </div>
 </section>
 <section id="needed" class="needed" aria-labelledby="needed-title">
   <p class="eyebrow"><span class="square"></span> NEEDED / UPSTREAM WORK</p>

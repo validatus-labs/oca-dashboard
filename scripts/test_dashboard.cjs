@@ -94,3 +94,30 @@ test('reset restores all filters and announces the result count',()=>{
   assert.equal(d.element('#count').textContent,'2 of 2 contributions');
   assert.equal(d.tabs[0].attributes['aria-pressed'],'true');
 });
+
+test('contribution view switch exposes one panel and honors deep links', () => {
+  const needed = new Element();
+  const tracked = new Element();
+  const buttons = ['needed', 'tracked'].map(view => {
+    const button = new Element();
+    button.dataset = {view};
+    return button;
+  });
+  const switcher = new Element();
+  switcher.hidden = true;
+  switcher.querySelectorAll = () => buttons;
+  const document = {querySelector: () => switcher, getElementById: id => id === 'needed' ? needed : tracked};
+  const window = {addEventListener: (event, fn) => { window[event] = fn; }};
+  const location = {hash: '#needed'};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../site/views.js'), 'utf8'), {document, window, location});
+  assert.equal(switcher.hidden, false);
+  assert.equal(needed.hidden, false);
+  assert.equal(tracked.hidden, true);
+  buttons[1].handlers.click();
+  assert.equal(needed.hidden, true);
+  assert.equal(tracked.hidden, false);
+  assert.equal(buttons[1].attributes['aria-pressed'], 'true');
+  location.hash = '#needed';
+  window.hashchange();
+  assert.equal(needed.hidden, false);
+});
