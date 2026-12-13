@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "GitHub daily watch matching",
-  "source_collected_at": "2026-12-12T09:09:32Z",
-  "exported_at": "2026-12-12T09:19:32Z",
-  "scanned_until": "2026-12-12T09:09:32Z",
+  "source_collected_at": "2026-12-13T05:59:15Z",
+  "exported_at": "2026-12-13T06:09:15Z",
+  "scanned_until": "2026-12-13T05:59:15Z",
   "watch_config_sha256": "2a2f3ff7cd561a72d83ac75e24c5ebea2412802d0481e23f65423ffd6fbee47c",
   "items": [
     {
@@ -1005,7 +1005,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "06 Dec 2026, 02:00 UTC"
+      "updated": "2026-12-13T02:01:01Z"
     },
     {
       "title": "[FIX] account: correct hash chain for branch company",
@@ -3349,6 +3349,17 @@
       "modules": "web",
       "linked_pr": "not_checked",
       "updated": "25 Nov 2026, 06:19 UTC"
+    },
+    {
+      "title": "Unauthenticated database manager takeover, master-password replacement and full DB exfiltration",
+      "repository": "odoo/odoo",
+      "number": 310064,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/310064",
+      "version": "Unknown",
+      "modules": "account, base, hr, hr_attendance, mail, web",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-12T13:29:40Z"
     },
     {
       "title": "Validating Incoming Shipment with 10,000+ lines gets error",
