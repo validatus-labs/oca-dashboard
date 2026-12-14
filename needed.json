@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "GitHub daily watch matching",
-  "source_collected_at": "2026-12-13T05:59:15Z",
-  "exported_at": "2026-12-13T06:09:15Z",
-  "scanned_until": "2026-12-13T05:59:15Z",
+  "source_collected_at": "2026-12-14T06:03:40Z",
+  "exported_at": "2026-12-14T06:13:40Z",
+  "scanned_until": "2026-12-14T06:03:40Z",
   "watch_config_sha256": "2a2f3ff7cd561a72d83ac75e24c5ebea2412802d0481e23f65423ffd6fbee47c",
   "items": [
     {
@@ -1918,7 +1918,7 @@
       "version": "19.0 target branch",
       "modules": "hr_holidays",
       "linked_pr": "not_applicable",
-      "updated": "10 Dec 2026, 11:05 UTC"
+      "updated": "2026-12-14T05:22:53Z"
     },
     {
       "title": "[FIX] hr_holidays: count expiring carry-over hours",
@@ -3230,6 +3230,17 @@
       "updated": "23 Oct 2026, 11:30 UTC"
     },
     {
+      "title": "Improve Docker Documentation and Add Reference to openupgrade-docker",
+      "repository": "OCA/OpenUpgrade",
+      "number": 5495,
+      "type": "issue",
+      "url": "https://github.com/OCA/OpenUpgrade/issues/5495",
+      "version": "Unknown",
+      "modules": "project, resource",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-14T03:00:30Z"
+    },
+    {
       "title": "Issue 288960 cii import unit price rounding",
       "repository": "odoo/odoo",
       "number": 290470,
@@ -3305,6 +3316,17 @@
       "modules": "web",
       "linked_pr": "not_checked",
       "updated": "02 Nov 2026, 17:58 UTC"
+    },
+    {
+      "title": "Paralell updates",
+      "repository": "OCA/OpenUpgrade",
+      "number": 5543,
+      "type": "issue",
+      "url": "https://github.com/OCA/OpenUpgrade/issues/5543",
+      "version": "Unknown",
+      "modules": "account",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-14T03:00:34Z"
     },
     {
       "title": "Portuguese Localization",
