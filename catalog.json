@@ -118,5 +118,13 @@
     "name": "Stock Route Location Source",
     "number": 2760,
     "repo": "stock-logistics-warehouse"
+  },
+  {
+    "fork": "stock-logistics-warehouse",
+    "fork_id": 1476564136,
+    "module": "stock_warehouse_out_pull",
+    "name": "Stock Warehouse Out Pull",
+    "number": 2768,
+    "repo": "stock-logistics-warehouse"
   }
 ]
