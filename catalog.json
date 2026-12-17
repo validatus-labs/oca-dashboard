@@ -126,5 +126,21 @@
     "name": "Stock Warehouse Out Pull",
     "number": 2768,
     "repo": "stock-logistics-warehouse"
+  },
+  {
+    "fork": "stock-logistics-warehouse",
+    "fork_id": 1476564136,
+    "module": "stock_quant_cost_info",
+    "name": "Stock Quant Cost Info",
+    "number": 2769,
+    "repo": "stock-logistics-warehouse"
+  },
+  {
+    "fork": "stock-logistics-warehouse",
+    "fork_id": 1476564136,
+    "module": "stock_move_purchase_uom",
+    "name": "Stock Move Purchase Uom",
+    "number": 2770,
+    "repo": "stock-logistics-warehouse"
   }
 ]
