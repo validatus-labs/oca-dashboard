@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "GitHub daily watch matching",
-  "source_collected_at": "2026-12-16T05:56:54Z",
-  "exported_at": "2026-12-16T06:06:54Z",
-  "scanned_until": "2026-12-16T05:56:54Z",
+  "source_collected_at": "2026-12-17T05:57:39Z",
+  "exported_at": "2026-12-17T06:07:39Z",
+  "scanned_until": "2026-12-17T05:57:39Z",
   "watch_config_sha256": "2a2f3ff7cd561a72d83ac75e24c5ebea2412802d0481e23f65423ffd6fbee47c",
   "items": [
     {
@@ -205,6 +205,17 @@
       "updated": "16 Oct 2026, 13:56 UTC"
     },
     {
+      "title": "[18.0] l10n_fr_pdp: Factur-X credit note does not cite the original invoice (BR-FR-CO-05)",
+      "repository": "odoo/odoo",
+      "number": 310963,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/310963",
+      "version": "18.0",
+      "modules": "account, account_edi_ubl_cii",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-16T11:55:08Z"
+    },
+    {
       "title": "[18.0] l10n_fr_pdp: OSS VAT rates blocked on Flow 10 e-reporting",
       "repository": "odoo/odoo",
       "number": 287797,
@@ -225,6 +236,39 @@
       "modules": "account, purchase, sale",
       "linked_pr": "not_checked",
       "updated": "16 Oct 2026, 13:43 UTC"
+    },
+    {
+      "title": "[18.0] l10n_fr_pdp: the payment amounts of a POS session are divided by the sum of the debits of the closing entry",
+      "repository": "odoo/odoo",
+      "number": 310983,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/310983",
+      "version": "18.0",
+      "modules": "account, sale",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-16T12:29:48Z"
+    },
+    {
+      "title": "[18.0] l10n_fr_pdp: VAT due date type code (BT-8) is wrong in Factur-X and missing in UBL for services",
+      "repository": "odoo/odoo",
+      "number": 310964,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/310964",
+      "version": "18.0",
+      "modules": "account, account_edi_ubl_cii",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-16T11:55:09Z"
+    },
+    {
+      "title": "[18.0] l10n_fr_pdp_pos: e-reporting double-taxes tax-included prices and adds POS refunds instead of deducting them",
+      "repository": "odoo/odoo",
+      "number": 310961,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/310961",
+      "version": "18.0",
+      "modules": "account, base, sale",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-16T11:55:05Z"
     },
     {
       "title": "[18.0] Manufacturing: Propagation of BOM Updates in Linked Documents",
@@ -313,17 +357,6 @@
       "modules": "base, sale",
       "linked_pr": "not_checked",
       "updated": "16 Nov 2026, 16:56 UTC"
-    },
-    {
-      "title": "[18.0] sale_stock: Access Error when a user without sales rights opens a serial number",
-      "repository": "odoo/odoo",
-      "number": 304576,
-      "type": "issue",
-      "url": "https://github.com/odoo/odoo/issues/304576",
-      "version": "18.0 title",
-      "modules": "sale, sale_stock, web",
-      "linked_pr": "not_checked",
-      "updated": "22 Nov 2026, 12:30 UTC"
     },
     {
       "title": "[18.0] web_editor: block dialog previews below the first screen are unreachable (nothing scrolls)",
@@ -557,6 +590,17 @@
       "updated": "07 Dec 2026, 08:21 UTC"
     },
     {
+      "title": "[19.0] Loyalty / ln_10_de: splitted taxes: wrong (invoice) account is used",
+      "repository": "odoo/odoo",
+      "number": 240001,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/240001",
+      "version": "19.0",
+      "modules": "account",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-16T12:29:45Z"
+    },
+    {
       "title": "[19.0] mail: a mention received while the record is open is marked as read on chatter scroll without being shown",
       "repository": "odoo/odoo",
       "number": 303698,
@@ -577,6 +621,28 @@
       "modules": "base, mail",
       "linked_pr": "not_checked",
       "updated": "31 Oct 2026, 06:46 UTC"
+    },
+    {
+      "title": "[19.0] module: MRP \u2014 Wrong finished product cost when consuming same component from multiple lots (FIFO + Valuation by Lot)",
+      "repository": "odoo/odoo",
+      "number": 267196,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/267196",
+      "version": "19.0",
+      "modules": "account",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-16T16:12:56Z"
+    },
+    {
+      "title": "[19.0] module: Point Of Sale",
+      "repository": "odoo/odoo",
+      "number": 234858,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/234858",
+      "version": "19.0",
+      "modules": "sale",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-16T13:35:28Z"
     },
     {
       "title": "[19.0] payroll: (swiss) be able to automatically aggregate Wage Types on section number 15 of a annual salary certification",
@@ -906,7 +972,7 @@
       "version": "19.0 target branch",
       "modules": "helpdesk_mgmt",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-14T14:35:30Z"
+      "updated": "2026-12-16T13:05:29Z"
     },
     {
       "title": "[19.0][FIX] purchase: use the product control policy to search late orders",
@@ -986,6 +1052,17 @@
       "updated": "16 Nov 2026, 13:52 UTC"
     },
     {
+      "title": "[FIX] account,l10n_de: convert products with the edited currency rate",
+      "repository": "odoo/odoo",
+      "number": 311021,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311021",
+      "version": "19.0 target branch",
+      "modules": "account, l10n_de",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T14:12:05Z"
+    },
+    {
       "title": "[FIX] account: accrue COGS only for invoices and deliveries up to the accrual date",
       "repository": "odoo/odoo",
       "number": 283183,
@@ -997,6 +1074,28 @@
       "updated": "23 Nov 2026, 14:48 UTC"
     },
     {
+      "title": "[FIX] account: avoid displaying inactive alias on journals",
+      "repository": "odoo/odoo",
+      "number": 311332,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311332",
+      "version": "19.0 target branch",
+      "modules": "account",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-17T03:44:26Z"
+    },
+    {
+      "title": "[FIX] account: avoid reverse charge on standard-rated UBL purchases",
+      "repository": "odoo/odoo",
+      "number": 310943,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/310943",
+      "version": "19.0 target branch",
+      "modules": "account, account_edi_ubl_cii",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T20:14:55Z"
+    },
+    {
       "title": "[FIX] account: avoid slow plan when adapting account group parents",
       "repository": "odoo/odoo",
       "number": 306349,
@@ -1005,7 +1104,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "02 Dec 2026, 11:46 UTC"
+      "updated": "2026-12-16T21:36:26Z"
     },
     {
       "title": "[FIX] account: check the tax country without writing the entries",
@@ -1019,17 +1118,6 @@
       "updated": "2026-12-15T08:59:30Z"
     },
     {
-      "title": "[FIX] account: correct reconcile order of exchange lines",
-      "repository": "odoo/odoo",
-      "number": 310399,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/310399",
-      "version": "19.0 target branch",
-      "modules": "account",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-15T14:28:06Z"
-    },
-    {
       "title": "[FIX] account: create a transaction from a branch in a parent journal",
       "repository": "odoo/odoo",
       "number": 303910,
@@ -1039,6 +1127,17 @@
       "modules": "account",
       "linked_pr": "not_applicable",
       "updated": "24 Nov 2026, 13:02 UTC"
+    },
+    {
+      "title": "[FIX] account: create the batch payment sequence when it is missing",
+      "repository": "odoo/odoo",
+      "number": 311331,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311331",
+      "version": "19.0 target branch",
+      "modules": "account",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-17T04:15:49Z"
     },
     {
       "title": "[FIX] account: don't guess a chart of accounts for branches",
@@ -1115,7 +1214,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "10 Dec 2026, 02:55 UTC"
+      "updated": "2026-12-16T10:25:59Z"
     },
     {
       "title": "[FIX] account: hide invoice ref on PDF if identical to source",
@@ -1181,7 +1280,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-14T15:52:33Z"
+      "updated": "2026-12-16T08:22:56Z"
     },
     {
       "title": "[FIX] account: never keep a detached attachment as main attachment",
@@ -1236,18 +1335,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-15T12:38:22Z"
-    },
-    {
-      "title": "[FIX] account: prevent crash on deleting a section",
-      "repository": "odoo/odoo",
-      "number": 309879,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/309879",
-      "version": "19.0 target branch",
-      "modules": "account",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-16T04:45:53Z"
+      "updated": "2026-12-16T13:38:40Z"
     },
     {
       "title": "[FIX] account: prevent cross-partner reconciliation on reversals",
@@ -1258,7 +1346,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "19 Nov 2026, 02:01 UTC"
+      "updated": "2026-12-17T02:01:14Z"
     },
     {
       "title": "[FIX] account: prevent error on statement line after bank account change",
@@ -1281,6 +1369,17 @@
       "modules": "account",
       "linked_pr": "not_applicable",
       "updated": "27 Nov 2026, 13:42 UTC"
+    },
+    {
+      "title": "[FIX] account: prevent stealing lines through invoice_line_ids",
+      "repository": "odoo/odoo",
+      "number": 311317,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311317",
+      "version": "19.0 target branch",
+      "modules": "account",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-17T02:09:44Z"
     },
     {
       "title": "[FIX] account: prevent vendor view crash on NULL amount_residual",
@@ -1349,7 +1448,7 @@
       "updated": "10 Dec 2026, 15:28 UTC"
     },
     {
-      "title": "[FIX] account: set foreign country on foreign tax groups",
+      "title": "[FIX] account: set foreign country on foreign tax groups\n",
       "repository": "odoo/odoo",
       "number": 303690,
       "type": "pull_request",
@@ -1357,7 +1456,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "19 Nov 2026, 15:34 UTC"
+      "updated": "2026-12-16T18:47:28Z"
     },
     {
       "title": "[FIX] account: share reconcile models with branches",
@@ -1391,6 +1490,17 @@
       "modules": "account",
       "linked_pr": "not_applicable",
       "updated": "01 Oct 2026, 01:57 UTC"
+    },
+    {
+      "title": "[FIX] account: tax recomputation on invoice date and line changes",
+      "repository": "odoo/odoo",
+      "number": 311042,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311042",
+      "version": "19.0 target branch",
+      "modules": "account",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-17T05:27:38Z"
     },
     {
       "title": "[FIX] account_edi_ubl_cii : show company name in the delivery address of invoice",
@@ -1533,7 +1643,7 @@
       "version": "19.0 target branch",
       "modules": "account_peppol",
       "linked_pr": "not_applicable",
-      "updated": "18 Nov 2026, 16:14 UTC"
+      "updated": "2026-12-16T18:33:28Z"
     },
     {
       "title": "[FIX] account_peppol: Fix error message formatting",
@@ -1588,7 +1698,7 @@
       "version": "19.0 target branch",
       "modules": "base, mail",
       "linked_pr": "not_applicable",
-      "updated": "09 Dec 2026, 14:11 UTC"
+      "updated": "2026-12-16T10:53:24Z"
     },
     {
       "title": "[FIX] base, website: skip not yet updated extension views of the loading module",
@@ -1611,6 +1721,28 @@
       "modules": "base",
       "linked_pr": "not_applicable",
       "updated": "04 Nov 2026, 15:00 UTC"
+    },
+    {
+      "title": "[FIX] base: merge archived duplicate bank accounts on partner merge",
+      "repository": "odoo/odoo",
+      "number": 311334,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311334",
+      "version": "19.0 target branch",
+      "modules": "base",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-17T03:45:52Z"
+    },
+    {
+      "title": "[FIX] base: preserve cron clock hour over DST transition",
+      "repository": "odoo/odoo",
+      "number": 311120,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311120",
+      "version": "19.0 target branch",
+      "modules": "base",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T17:43:15Z"
     },
     {
       "title": "[FIX] base: preserve error cause and transaction semantics in t-nocache",
@@ -1753,7 +1885,7 @@
       "version": "19.0 target branch",
       "modules": "hr",
       "linked_pr": "not_applicable",
-      "updated": "04 Dec 2026, 04:40 UTC"
+      "updated": "2026-12-16T08:48:21Z"
     },
     {
       "title": "[FIX] hr: keep the superuser mode in create_version",
@@ -1800,15 +1932,15 @@
       "updated": "08 Dec 2026, 17:00 UTC"
     },
     {
-      "title": "[FIX] hr_attendance: No longer hide Dashboard links when looking at employee list",
+      "title": "[FIX] hr_attendance: preserve approved overtime on weekly recomputation",
       "repository": "odoo/odoo",
-      "number": 300528,
+      "number": 310978,
       "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/300528",
+      "url": "https://github.com/odoo/odoo/pull/310978",
       "version": "19.0 target branch",
       "modules": "hr_attendance",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-14T09:53:34Z"
+      "updated": "2026-12-16T13:16:58Z"
     },
     {
       "title": "[FIX] hr_attendance: skip expected hours on non-working days",
@@ -1841,7 +1973,7 @@
       "version": "19.0 target branch",
       "modules": "hr_attendance",
       "linked_pr": "not_applicable",
-      "updated": "10 Dec 2026, 08:42 UTC"
+      "updated": "2026-12-16T11:53:29Z"
     },
     {
       "title": "[FIX] hr_expense: allow resetting refused expenses to draft",
@@ -1853,6 +1985,17 @@
       "modules": "hr_expense",
       "linked_pr": "not_applicable",
       "updated": "30 Sep 2026, 10:39 UTC"
+    },
+    {
+      "title": "[FIX] hr_expense: keep the saved rate when reverting an amount",
+      "repository": "odoo/odoo",
+      "number": 311041,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311041",
+      "version": "19.0 target branch",
+      "modules": "hr_expense",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T15:10:58Z"
     },
     {
       "title": "[FIX] hr_expense: no automatic manager on auto-approve expenses",
@@ -1929,29 +2072,7 @@
       "version": "19.0 target branch",
       "modules": "hr_holidays",
       "linked_pr": "not_applicable",
-      "updated": "24 Nov 2026, 10:34 UTC"
-    },
-    {
-      "title": "[FIX] hr_holidays: display negative balance in leave report",
-      "repository": "odoo/odoo",
-      "number": 310726,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/310726",
-      "version": "19.0 target branch",
-      "modules": "hr_holidays",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-16T05:30:57Z"
-    },
-    {
-      "title": "[FIX] hr_holidays: overlapping absences crash the time off overview",
-      "repository": "odoo/odoo",
-      "number": 305962,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/305962",
-      "version": "19.0 target branch",
-      "modules": "hr_holidays",
-      "linked_pr": "not_applicable",
-      "updated": "11 Dec 2026, 13:25 UTC"
+      "updated": "2026-12-16T16:26:48Z"
     },
     {
       "title": "[FIX] hr_holidays: Overview should not show working time",
@@ -2031,6 +2152,17 @@
       "updated": "19 Nov 2026, 13:46 UTC"
     },
     {
+      "title": "[FIX] l10n_din5008: ensure header padding consistency",
+      "repository": "odoo/odoo",
+      "number": 311040,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311040",
+      "version": "19.0 target branch",
+      "modules": "l10n_din5008",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T15:10:11Z"
+    },
+    {
       "title": "[FIX] mail, *: allow inbox reply on unreadable record",
       "repository": "odoo/odoo",
       "number": 295535,
@@ -2039,7 +2171,7 @@
       "version": "19.0 target branch",
       "modules": "mail",
       "linked_pr": "not_applicable",
-      "updated": "07 Dec 2026, 15:27 UTC"
+      "updated": "2026-12-16T13:49:59Z"
     },
     {
       "title": "[FIX] mail, portal: align message access with message search",
@@ -2119,17 +2251,6 @@
       "updated": "27 Nov 2026, 13:29 UTC"
     },
     {
-      "title": "[FIX] mail: email queue blocked by email with no recipient",
-      "repository": "odoo/odoo",
-      "number": 310426,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/310426",
-      "version": "19.0 target branch",
-      "modules": "mail",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-15T21:47:45Z"
-    },
-    {
       "title": "[FIX] mail: Ensure code block style matches user's current theme",
       "repository": "odoo/odoo",
       "number": 273209,
@@ -2161,6 +2282,17 @@
       "modules": "mail",
       "linked_pr": "not_applicable",
       "updated": "2026-12-15T16:21:17Z"
+    },
+    {
+      "title": "[FIX] mail: focus composer when closing its emoji, GIF or actions menu",
+      "repository": "odoo/odoo",
+      "number": 310981,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/310981",
+      "version": "19.0 target branch",
+      "modules": "mail",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T17:05:52Z"
     },
     {
       "title": "[FIX] mail: hide automation emails from chatter",
@@ -2204,7 +2336,7 @@
       "version": "19.0 target branch",
       "modules": "mail",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-15T22:58:10Z"
+      "updated": "2026-12-16T10:39:15Z"
     },
     {
       "title": "[FIX] mail: keep the inlining clone out of the layout",
@@ -2259,10 +2391,10 @@
       "version": "19.0 target branch",
       "modules": "mail",
       "linked_pr": "not_applicable",
-      "updated": "23 Nov 2026, 15:36 UTC"
+      "updated": "2026-12-16T15:33:37Z"
     },
     {
-      "title": "[FIX] mail: set minimum height on composer in chatter",
+      "title": "[FIX] mail: set maximum height on composer in chatter",
       "repository": "odoo/odoo",
       "number": 310714,
       "type": "pull_request",
@@ -2270,7 +2402,7 @@
       "version": "19.0 target branch",
       "modules": "mail",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-15T21:40:40Z"
+      "updated": "2026-12-16T19:34:40Z"
     },
     {
       "title": "[FIX] mail: show accurate rotting count in kanban",
@@ -2303,7 +2435,7 @@
       "version": "19.0 target branch",
       "modules": "mail",
       "linked_pr": "not_applicable",
-      "updated": "07 Dec 2026, 21:33 UTC"
+      "updated": "2026-12-16T22:03:22Z"
     },
     {
       "title": "[FIX] mass_mailing: propagate pointerdown events from mass_mailing iframe",
@@ -2425,6 +2557,17 @@
       "modules": "project",
       "linked_pr": "not_applicable",
       "updated": "02 Dec 2026, 14:45 UTC"
+    },
+    {
+      "title": "[FIX] project: read the task access warning without field metadata access",
+      "repository": "odoo/odoo",
+      "number": 311043,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311043",
+      "version": "19.0 target branch",
+      "modules": "project",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T15:12:11Z"
     },
     {
       "title": "[FIX] project: verify task access on parent change",
@@ -2589,7 +2732,7 @@
       "version": "19.0 target branch",
       "modules": "sale",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-15T16:37:02Z"
+      "updated": "2026-12-16T07:50:13Z"
     },
     {
       "title": "[FIX] sale: invoices paid online are due at once",
@@ -2600,7 +2743,7 @@
       "version": "19.0 target branch",
       "modules": "sale",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-14T09:12:10Z"
+      "updated": "2026-12-16T15:42:00Z"
     },
     {
       "title": "[FIX] sale: prevent order viewed message spam",
@@ -2680,6 +2823,17 @@
       "updated": "08 Dec 2026, 10:43 UTC"
     },
     {
+      "title": "[FIX] sale_stock: open a serial number without sales rights",
+      "repository": "odoo/odoo",
+      "number": 310991,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/310991",
+      "version": "19.0 target branch",
+      "modules": "sale_stock",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T13:23:49Z"
+    },
+    {
       "title": "[FIX] sale_stock: show the unit of measure in the availability popover",
       "repository": "odoo/odoo",
       "number": 298174,
@@ -2689,6 +2843,17 @@
       "modules": "sale_stock",
       "linked_pr": "not_applicable",
       "updated": "28 Oct 2026, 02:38 UTC"
+    },
+    {
+      "title": "[FIX] sale_{stock,mrp}: allow kit quantity to be decreased in catalog",
+      "repository": "odoo/odoo",
+      "number": 310902,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/310902",
+      "version": "19.0 target branch",
+      "modules": "sale_stock",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T11:00:02Z"
     },
     {
       "title": "[FIX] sale{,_loyalty}: refresh reward lines after external tax computation",
@@ -2724,15 +2889,15 @@
       "updated": "07 Dec 2026, 14:01 UTC"
     },
     {
-      "title": "[FIX] web, calendar: Show all events if no filter",
+      "title": "[FIX] stock, purchase_stock: use company's tz for replenishment orders",
       "repository": "odoo/odoo",
-      "number": 310275,
+      "number": 301077,
       "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/310275",
+      "url": "https://github.com/odoo/odoo/pull/301077",
       "version": "19.0 target branch",
-      "modules": "web",
+      "modules": "resource",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-14T18:36:52Z"
+      "updated": "2026-12-16T16:40:27Z"
     },
     {
       "title": "[FIX] web, calendar: use configured time format for locale formatting",
@@ -2755,6 +2920,17 @@
       "modules": "hr",
       "linked_pr": "not_applicable",
       "updated": "26 Oct 2026, 12:38 UTC"
+    },
+    {
+      "title": "[FIX] web, mail: show the file type icon in the file viewer header",
+      "repository": "odoo/odoo",
+      "number": 310965,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/310965",
+      "version": "19.0 target branch",
+      "modules": "mail, web",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-16T12:12:00Z"
     },
     {
       "title": "[FIX] web: 404 instead of 500 on /web/partner/vcard without partner",
@@ -2798,7 +2974,7 @@
       "version": "19.0 target branch",
       "modules": "web",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-15T16:48:12Z"
+      "updated": "2026-12-17T02:00:59Z"
     },
     {
       "title": "[FIX] web: don't block the overlay container on overlay rendering",
@@ -2889,15 +3065,15 @@
       "updated": "2026-12-15T14:24:10Z"
     },
     {
-      "title": "[FIX] web: keep kanban column headers visible with a search panel",
+      "title": "[FIX] web: pass updated context when switching to form view",
       "repository": "odoo/odoo",
-      "number": 310701,
+      "number": 310912,
       "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/310701",
+      "url": "https://github.com/odoo/odoo/pull/310912",
       "version": "19.0 target branch",
       "modules": "web",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-15T16:36:46Z"
+      "updated": "2026-12-16T09:59:04Z"
     },
     {
       "title": "[FIX] web: prevent colibri crash on null elements in applyTOut",
@@ -2922,6 +3098,17 @@
       "updated": "26 Oct 2026, 12:33 UTC"
     },
     {
+      "title": "[FIX] web: read self many2one of browsed record in mock server",
+      "repository": "odoo/odoo",
+      "number": 311333,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/311333",
+      "version": "19.0 target branch",
+      "modules": "web",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-17T03:45:21Z"
+    },
+    {
       "title": "[FIX] web: Roboto rendered as Medium in wkhtmltopdf reports",
       "repository": "odoo/odoo",
       "number": 306320,
@@ -2941,7 +3128,7 @@
       "version": "19.0 target branch",
       "modules": "web",
       "linked_pr": "not_applicable",
-      "updated": "30 Nov 2026, 05:30 UTC"
+      "updated": "2026-12-16T13:01:13Z"
     },
     {
       "title": "[FIX] web: Swap tabs in notebook should not enable buttons.",
@@ -2963,7 +3150,7 @@
       "version": "19.0 target branch",
       "modules": "web",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-16T02:01:07Z"
+      "updated": "2026-12-16T15:27:51Z"
     },
     {
       "title": "[IMP] account: Fix country_id matching in fiscal position",
@@ -3073,18 +3260,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "09 Dec 2026, 13:21 UTC"
-    },
-    {
-      "title": "[IMP] l10n_my_ubl_pint: add a PINT MY export built on the PINT layer",
-      "repository": "odoo/odoo",
-      "number": 310624,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/310624",
-      "version": "19.0 target branch",
-      "modules": "account_edi_ubl_cii",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-15T15:14:47Z"
+      "updated": "2026-12-16T13:00:34Z"
     },
     {
       "title": "[IMP] web: add action id in log line",
@@ -3098,17 +3274,6 @@
       "updated": "03 Dec 2026, 11:04 UTC"
     },
     {
-      "title": "[IMP] web: stop sending the unused token in file downloads",
-      "repository": "odoo/odoo",
-      "number": 291249,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/291249",
-      "version": "19.0 target branch",
-      "modules": "web",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-15T09:27:08Z"
-    },
-    {
       "title": "[OU-FIX] sale_stock: preserve all legacy sales references",
       "repository": "OCA/OpenUpgrade",
       "number": 6160,
@@ -3117,7 +3282,7 @@
       "version": "19.0 target branch",
       "modules": "sale_stock",
       "linked_pr": "not_applicable",
-      "updated": "11 Dec 2026, 11:55 UTC"
+      "updated": "2026-12-16T19:29:21Z"
     },
     {
       "title": "[PERF] account: avoid MemoryError when forcing default taxes",
@@ -3150,7 +3315,7 @@
       "version": "19.0 target branch",
       "modules": "account",
       "linked_pr": "not_applicable",
-      "updated": "08 Dec 2026, 10:08 UTC"
+      "updated": "2026-12-17T05:23:14Z"
     },
     {
       "title": "[PERF] base: smaller batch for gc_device_log",
@@ -3323,10 +3488,10 @@
       "number": 849,
       "type": "issue",
       "url": "https://github.com/OCA/helpdesk/issues/849",
-      "version": "19.0 remaining work",
-      "modules": "helpdesk_mgmt_fieldservice, helpdesk_mgmt_fieldservice_equipment_warranty, helpdesk_mgmt_merge, helpdesk_mgmt_portal_follower, helpdesk_mgmt_rating, helpdesk_motive, helpdesk_portal_restriction, helpdesk_product, helpdesk_ticket_partner_response, helpdesk_ticket_related, helpdesk_type",
+      "version": "19.0",
+      "modules": "helpdesk_mgmt",
       "linked_pr": "not_checked",
-      "updated": "09 Nov 2026, 17:56 UTC"
+      "updated": "2026-12-16T12:18:14Z"
     },
     {
       "title": "Missing favicon and Apple touch icons result in 404 errors",
