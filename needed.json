@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "GitHub daily watch matching",
-  "source_collected_at": "2026-12-19T05:56:31Z",
-  "exported_at": "2026-12-19T06:06:31Z",
-  "scanned_until": "2026-12-19T05:56:31Z",
+  "source_collected_at": "2026-12-20T05:56:36Z",
+  "exported_at": "2026-12-20T06:06:36Z",
+  "scanned_until": "2026-12-20T05:56:36Z",
   "watch_config_sha256": "2a2f3ff7cd561a72d83ac75e24c5ebea2412802d0481e23f65423ffd6fbee47c",
   "items": [
     {
@@ -370,6 +370,17 @@
       "updated": "24 Sep 2026, 08:10 UTC"
     },
     {
+      "title": "[18.0][19.0][20.0] mail: recipients refused by the SMTP server are marked as sent",
+      "repository": "odoo/odoo",
+      "number": 312219,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/312219",
+      "version": "18.0, 19.0, 20.0",
+      "modules": "base, mail",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-19T15:59:58Z"
+    },
+    {
       "title": "[18.0][BUG] mrp: MO components truncated to one2many view limit during product onchange",
       "repository": "odoo/odoo",
       "number": 263455,
@@ -467,6 +478,17 @@
       "modules": "base, contacts, mail, web",
       "linked_pr": "not_checked",
       "updated": "30 Sep 2026, 20:21 UTC"
+    },
+    {
+      "title": "[19.0] base: GS1 datamatrix barcode issue",
+      "repository": "odoo/odoo",
+      "number": 238072,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/238072",
+      "version": "19.0",
+      "modules": "base",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-20T02:19:23Z"
     },
     {
       "title": "[19.0] base: rule_group_rel.group_id foreign key flips between RESTRICT and CASCADE on module updates",
@@ -1129,17 +1151,6 @@
       "updated": "2026-12-14T12:12:05Z"
     },
     {
-      "title": "[FIX] account: don't mark non-draft payments as paid on confirm",
-      "repository": "odoo/odoo",
-      "number": 312147,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/312147",
-      "version": "19.0 target branch",
-      "modules": "account",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-19T01:43:44Z"
-    },
-    {
       "title": "[FIX] account: draft invoice marked as paid after editing a tax amount",
       "repository": "odoo/odoo",
       "number": 311411,
@@ -1228,6 +1239,17 @@
       "updated": "08 Dec 2026, 14:30 UTC"
     },
     {
+      "title": "[FIX] account: keep a payment paid when its remainder is used",
+      "repository": "odoo/odoo",
+      "number": 312222,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/312222",
+      "version": "19.0 target branch",
+      "modules": "account",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-19T15:40:08Z"
+    },
+    {
       "title": "[FIX] account: keep active branch as company of new invoices",
       "repository": "odoo/odoo",
       "number": 296953,
@@ -1248,17 +1270,6 @@
       "modules": "account",
       "linked_pr": "not_applicable",
       "updated": "02 Dec 2026, 11:58 UTC"
-    },
-    {
-      "title": "[FIX] account: never keep a detached attachment as main attachment",
-      "repository": "odoo/odoo",
-      "number": 302731,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/302731",
-      "version": "19.0 target branch",
-      "modules": "account",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-18T06:54:10Z"
     },
     {
       "title": "[FIX] account: no proforma on portal invoices",
@@ -2073,6 +2084,17 @@
       "modules": "web",
       "linked_pr": "not_applicable",
       "updated": "19 Nov 2026, 13:46 UTC"
+    },
+    {
+      "title": "[FIX] l10n_din5008: address the partner of partner documents sent by post",
+      "repository": "odoo/odoo",
+      "number": 312199,
+      "type": "pull_request",
+      "url": "https://github.com/odoo/odoo/pull/312199",
+      "version": "19.0 target branch",
+      "modules": "l10n_din5008",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-19T07:21:37Z"
     },
     {
       "title": "[FIX] l10n_din5008: show taxable supply date on invoices",
@@ -2953,17 +2975,6 @@
       "modules": "web",
       "linked_pr": "not_applicable",
       "updated": "2026-12-16T09:59:04Z"
-    },
-    {
-      "title": "[FIX] web: prevent colibri crash on null elements in applyTOut",
-      "repository": "odoo/odoo",
-      "number": 257751,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/257751",
-      "version": "19.0 target branch",
-      "modules": "web",
-      "linked_pr": "not_applicable",
-      "updated": "01 Oct 2026, 19:38 UTC"
     },
     {
       "title": "[FIX] web: prevent infinite loop in JPEG marker parsing",
