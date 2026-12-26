@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "GitHub daily watch matching",
-  "source_collected_at": "2026-12-25T05:57:41Z",
-  "exported_at": "2026-12-25T06:07:41Z",
-  "scanned_until": "2026-12-25T05:57:41Z",
+  "source_collected_at": "2026-12-26T05:56:59Z",
+  "exported_at": "2026-12-26T06:06:59Z",
+  "scanned_until": "2026-12-26T05:56:59Z",
   "watch_config_sha256": "2a2f3ff7cd561a72d83ac75e24c5ebea2412802d0481e23f65423ffd6fbee47c",
   "items": [
     {
@@ -205,6 +205,17 @@
       "updated": "24 Nov 2026, 09:37 UTC"
     },
     {
+      "title": "[18.0] l10n_at: reverse charge under \u00a7 19(1e) is reported in KZ 032/089 instead of KZ 057/066",
+      "repository": "odoo/odoo",
+      "number": 313385,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/313385",
+      "version": "18.0",
+      "modules": "account, purchase",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-25T20:49:31Z"
+    },
+    {
       "title": "[18.0] l10n_ch: cannot print draft invoice with swiss qr code",
       "repository": "odoo/odoo",
       "number": 207844,
@@ -235,7 +246,7 @@
       "version": "18.0",
       "modules": "account, account_edi_ubl_cii",
       "linked_pr": "not_checked",
-      "updated": "2026-12-16T11:55:08Z"
+      "updated": "2026-12-25T21:47:06Z"
     },
     {
       "title": "[18.0] l10n_fr_pdp: OSS VAT rates blocked on Flow 10 e-reporting",
@@ -279,7 +290,7 @@
       "version": "18.0",
       "modules": "account, account_edi_ubl_cii",
       "linked_pr": "not_checked",
-      "updated": "2026-12-16T11:55:09Z"
+      "updated": "2026-12-25T21:06:37Z"
     },
     {
       "title": "[18.0] l10n_fr_pdp_pos: e-reporting double-taxes tax-included prices and adds POS refunds instead of deducting them",
@@ -621,6 +632,17 @@
       "modules": "base, rpc, web",
       "linked_pr": "not_checked",
       "updated": "05 Nov 2026, 13:55 UTC"
+    },
+    {
+      "title": "[19.0] l10n_be_hr_payroll: _work_intervals_batch zeroes out multi-day leave duration on flexible calendars",
+      "repository": "odoo/odoo",
+      "number": 265773,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/265773",
+      "version": "19.0",
+      "modules": "base, hr, hr_holidays, resource",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-25T15:20:16Z"
     },
     {
       "title": "[19.0] l10n_din5008: snailmail layout fails for res.partner documents ('res.partner' object has no attribute 'partner_shipping_id')",
