@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "GitHub daily watch matching",
-  "source_collected_at": "2026-12-26T05:56:59Z",
-  "exported_at": "2026-12-26T06:06:59Z",
-  "scanned_until": "2026-12-26T05:56:59Z",
+  "source_collected_at": "2026-12-27T05:56:37Z",
+  "exported_at": "2026-12-27T06:06:37Z",
+  "scanned_until": "2026-12-27T05:56:37Z",
   "watch_config_sha256": "2a2f3ff7cd561a72d83ac75e24c5ebea2412802d0481e23f65423ffd6fbee47c",
   "items": [
     {
@@ -38,6 +38,17 @@
       "modules": "hr_attendance",
       "linked_pr": "not_applicable",
       "updated": "2026-12-19T02:01:04Z"
+    },
+    {
+      "title": "[18.0+] base: records returned by res.company.create() are stale after the localization install (KeyError / lost VAT)",
+      "repository": "odoo/odoo",
+      "number": 313399,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/313399",
+      "version": "18.0",
+      "modules": "account, account_peppol, base, web",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-26T15:50:53Z"
     },
     {
       "title": "[18.0, 19.0] payment: one online payment sends several gift card emails, but only one code works",
@@ -359,6 +370,17 @@
       "updated": "24 Oct 2026, 06:21 UTC"
     },
     {
+      "title": "[18.0] purchase_stock: demand on stock moves is changed not correctly.",
+      "repository": "odoo/odoo",
+      "number": 223209,
+      "type": "issue",
+      "url": "https://github.com/odoo/odoo/issues/223209",
+      "version": "18.0",
+      "modules": "purchase",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-26T13:12:30Z"
+    },
+    {
       "title": "[18.0] sale/purchase/account: Not able to replace the product display name with custom text",
       "repository": "odoo/odoo",
       "number": 189870,
@@ -423,6 +445,17 @@
       "modules": "base, mail",
       "linked_pr": "not_checked",
       "updated": "2026-12-19T15:59:58Z"
+    },
+    {
+      "title": "[18.0][20.0] helpdesk_mgmt_sale: duplicating a sale order links the copy to the tickets of the original",
+      "repository": "OCA/helpdesk",
+      "number": 1200,
+      "type": "issue",
+      "url": "https://github.com/OCA/helpdesk/issues/1200",
+      "version": "18.0, 20.0",
+      "modules": "helpdesk_mgmt",
+      "linked_pr": "not_checked",
+      "updated": "2026-12-26T17:16:08Z"
     },
     {
       "title": "[18.0][account] default_opening_date_filter mapping is reversed (previous_ -> last_ instead of last_ -> previous_)",
@@ -2380,7 +2413,7 @@
       "version": "19.0 target branch",
       "modules": "mail",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-23T22:36:28Z"
+      "updated": "2026-12-27T00:48:05Z"
     },
     {
       "title": "[FIX] mail, mass_mailing: save webp as png",
@@ -3338,17 +3371,6 @@
       "modules": "web",
       "linked_pr": "not_applicable",
       "updated": "2026-12-23T13:53:42Z"
-    },
-    {
-      "title": "[FIX] web: read self many2one of browsed record in mock server",
-      "repository": "odoo/odoo",
-      "number": 311333,
-      "type": "pull_request",
-      "url": "https://github.com/odoo/odoo/pull/311333",
-      "version": "19.0 target branch",
-      "modules": "web",
-      "linked_pr": "not_applicable",
-      "updated": "2026-12-25T02:01:31Z"
     },
     {
       "title": "[FIX] web: RPCCache: allow the caller to reject a cached value",
