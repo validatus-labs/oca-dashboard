@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "GitHub daily watch matching",
-  "source_collected_at": "2026-12-27T05:56:37Z",
-  "exported_at": "2026-12-27T06:06:37Z",
-  "scanned_until": "2026-12-27T05:56:37Z",
+  "source_collected_at": "2026-12-28T06:00:13Z",
+  "exported_at": "2026-12-28T06:10:13Z",
+  "scanned_until": "2026-12-28T06:00:13Z",
   "watch_config_sha256": "2a2f3ff7cd561a72d83ac75e24c5ebea2412802d0481e23f65423ffd6fbee47c",
   "items": [
     {
@@ -774,7 +774,7 @@
       "version": "19.0",
       "modules": "sale",
       "linked_pr": "not_checked",
-      "updated": "2026-12-16T13:35:28Z"
+      "updated": "2026-12-28T01:03:32Z"
     },
     {
       "title": "[19.0] payroll: (swiss) be able to automatically aggregate Wage Types on section number 15 of a annual salary certification",
@@ -1171,6 +1171,17 @@
       "modules": "account",
       "linked_pr": "not_applicable",
       "updated": "30 Nov 2026, 06:52 UTC"
+    },
+    {
+      "title": "[19.0][OU-FIX] account: Remove error logs",
+      "repository": "OCA/OpenUpgrade",
+      "number": 5910,
+      "type": "pull_request",
+      "url": "https://github.com/OCA/OpenUpgrade/pull/5910",
+      "version": "19.0 target branch",
+      "modules": "account, account_peppol, base, hr_skills",
+      "linked_pr": "not_applicable",
+      "updated": "2026-12-27T17:40:32Z"
     },
     {
       "title": "[19.0][OU-FIX] base: copy shared server action children with SQL",
@@ -2644,7 +2655,7 @@
       "version": "19.0 target branch",
       "modules": "mail",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-17T06:31:20Z"
+      "updated": "2026-12-28T04:39:50Z"
     },
     {
       "title": "[FIX] mail: send out-of-office only to notified users",
@@ -3260,7 +3271,7 @@
       "version": "19.0 target branch",
       "modules": "web",
       "linked_pr": "not_applicable",
-      "updated": "2026-12-18T21:07:07Z"
+      "updated": "2026-12-28T02:01:20Z"
     },
     {
       "title": "[FIX] web: enforce database-name rules on creation",
